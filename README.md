@@ -4,7 +4,7 @@
 
 **Workshop 1 · Fundamentals of Robot Learning**
 
-[Start the five chapters](https://eddy-yang.github.io/so101-act-workshop/) · [Assembly lesson](https://eddy-yang.github.io/so101-act-workshop/#hardware/4) · [Canva · 45 slides](https://canva.link/4eb1jiq3jo7ywtd) · [Web slides](https://eddy-yang.github.io/so101-act-workshop/slides.html)
+[Five chapters](https://eddy-yang.github.io/so101-act-workshop/) · [Assembly photo guide](https://eddy-yang.github.io/so101-act-workshop/#hardware/4) · [USB and local files](https://eddy-yang.github.io/so101-act-workshop/#storage) · [Canva · 45 slides](https://canva.link/4eb1jiq3jo7ywtd) · [Web slides](https://eddy-yang.github.io/so101-act-workshop/slides.html)
 
 Yang Taige · First-year engineering · Ubuntu 22.04 x86-64
 
@@ -25,6 +25,8 @@ Teach a real arm to pick up a cube. Your team chooses **50 demonstrations**, ins
 | Original robot workstation | `bash Deploy.sh` | Check the returned policy and enter supervised standby |
 
 Keep the USB inserted until the program ends. Eject it through the file manager before changing computers. Do not upload student recordings to GitHub. No SSH keys or hostnames are required.
+
+**One project folder is enough.** Leave the extracted SDK on USB. Both computers unpack the CPU runtime into their own user cache. The 4090 also caches CUDA, the visual backbone, the exported data and a job copy of `session.py`, `policy.py` and `class.json`. Its saved model remains available to recover a failed USB return. The student PC loads the returned result from the drive.
 
 ## Start in one command
 
