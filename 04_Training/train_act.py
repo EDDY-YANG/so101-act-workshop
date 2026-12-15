@@ -1,20 +1,20 @@
-"""How does ACT learn from your actions?
+"""Run the common ACT preset on the assigned single GPU.
 
-Read the class settings first. Only the assigned host performs the parameter updates.
-Server/session.py contains the loop. Server/policy.py shows the input, output and scaling.
+The worker reads SSD data. A successful run calls the USB return routine automatically.
+Students normally run bash Start_4090.sh once. These named stages make the
+data path easy to follow and allow a tutor to investigate a failed transfer.
 """
 from pathlib import Path
 import sys
 
-# All lessons share the same SDK. The imports work from any working directory.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from workshop.main import main
 
 
 def lesson(team, folder, args):
-    # Record the job ID. Type TRAIN only once and use the monitor to reconnect.
-    from workshop.remote import run
-    run("train_act", team, folder)
+    # team and folder come from the same approved USB volume.
+    from workshop.transfer import execute
+    execute(team, folder)
 
 
 if __name__ == "__main__":

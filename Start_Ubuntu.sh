@@ -1,35 +1,21 @@
 #!/usr/bin/env bash
-# Opens the bundled Python runtime. Never contacts hardware or a remote host.
+# Run with bash even when the USB mount does not allow executing programs.
 set -euo pipefail
+umask 077
 cd -- "$(dirname -- "$(realpath -- "$0")")"
-if [[ "$(uname -m)" != x86_64 || "$(uname -s)" != Linux ]]; then
-  echo "Use the Ubuntu 22.04 x86-64 workstation." >&2
-  exit 1
-fi
-if [[ ! -f Runtime/bin/python3 && -f Runtime.tar.gz ]]; then
-  echo "Checking the bundled runtime. Internet access is not required."
-  sha256sum --check tools/Runtime.sha256
-  if [[ -e Runtime ]]; then
-    echo "An incomplete Runtime folder exists. Extract a fresh copy of the SDK." >&2
-    exit 2
-  fi
-  # Extract to a unique private directory. Only a completed runtime becomes active.
-  staging=$(mktemp -d "$PWD/.setup-XXXXXXXX")
-  tar --no-same-owner -xzf Runtime.tar.gz -C "$staging"
-  test -x "$staging/Runtime/bin/python3"
-  mv -T -n -- "$staging/Runtime" "$PWD/Runtime"
-  rmdir -- "$staging"
-fi
-if [[ ! -f Runtime/bin/python3 ]]; then
-  echo "This is a source checkout. Download the SDK archive with Runtime from" >&2
-  echo "https://github.com/EDDY-YANG/so101-act-workshop/releases/latest/download/SO101_ACT_Workshop_Ubuntu22_x86_64.tar.gz" >&2
-  exit 2
-fi
-unset PYTHONHOME PYTHONPATH LD_LIBRARY_PATH VIRTUAL_ENV CONDA_PREFIX
+unset PYTHONHOME PYTHONPATH LD_LIBRARY_PATH CONDA_PREFIX VIRTUAL_ENV
 export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
-export PATH="$PWD/Runtime/bin:$PATH"
-if [[ ! -x Runtime/bin/python3 ]]; then
-  echo "Extract the archive with tar in a Linux home folder on an executable volume." >&2
-  exit 2
+[ "$(uname -sm)" = "Linux x86_64" ] || { echo "Use Ubuntu on x86-64."; exit 1; }
+[ -f Runtime.tar.gz ] || { echo "Download the Ubuntu SDK asset, not the GitHub source ZIP."; exit 1; }
+cache="$HOME/.cache/so101-lab/$(cut -c1-16 tools/Runtime.sha256)"
+mkdir -p "$cache"
+if [ ! -x "$cache/Runtime/bin/python3" ]; then
+  echo "Checking the USB runtime and loading it into your local user cache."
+  sha256sum --check tools/Runtime.sha256
+  tmp=$(mktemp -d "$cache/load-XXXXXXXX")
+  tar --no-same-owner -xzf Runtime.tar.gz -C "$tmp"
+  test -x "$tmp/Runtime/bin/python3"
+  mv -T -n -- "$tmp/Runtime" "$cache/Runtime"
+  rmdir -- "$tmp"
 fi
-exec ./Runtime/bin/python3 -I -B 00_Getting_Started/check_environment.py "$@"
+exec "$cache/Runtime/bin/python3" -IB 00_Getting_Started/check_environment.py "$@"

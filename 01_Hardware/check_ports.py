@@ -5,6 +5,9 @@ can change at the next boot. Ask the tutor before changing connections.
 """
 import os
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import workshop  # Select the packaged Python before importing PySerial.
 from serial.tools import list_ports
 
 

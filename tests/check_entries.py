@@ -7,7 +7,7 @@ import sys
 
 root = Path(__file__).resolve().parents[1]
 entries = sorted(root.glob("0[0-5]_*/*.py"))
-assert len(entries) == 20, len(entries)
+assert len(entries) == 21, len(entries)
 for filename in sorted(root.rglob("*.py")) if not (root / "Runtime").exists() else entries:
     ast.parse(filename.read_text(), str(filename))
 
@@ -18,7 +18,7 @@ for filename in entries:
     print("OK", filename.relative_to(root))
 
 sys.path.insert(0, str(root))
-from workshop import hardware, remote, inference
+from workshop import hardware, transfer, inference, deployment
 from workshop.main import require
 from workshop.data import KEYS, COUNT
 from Server import session
@@ -37,7 +37,7 @@ except ValueError:
 else:
     raise AssertionError("Missing binding accepted")
 try:
-    session.main("status", "../outside", "0"*64)
+    session.main("../outside", "0"*64)
 except ValueError:
     pass
 else:

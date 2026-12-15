@@ -12,13 +12,15 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from . import runtime
+from .drive import bind, require_original
 
 ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / "State"
 STATION = ROOT / "Station"
 os.environ.update(HF_HUB_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1",
                   RERUN_ANALYTICS_ENABLED="false", PYGAME_HIDE_SUPPORT_PROMPT="1")
-os.environ["PATH"] = str(ROOT / "Runtime/bin") + os.pathsep + os.environ["PATH"]
+os.environ["PATH"] = str(runtime / "bin") + os.pathsep + os.environ["PATH"]
 sys.dont_write_bytecode = True
 sys.path[:] = [p for p in sys.path if "/.local/lib/python" not in p]
 
@@ -66,7 +68,7 @@ def environment(args):
     print("SO-101   /   WORKSHOP 01     •     Fundamentals of Robot Learning")
     require(platform.system() == "Linux" and platform.machine() == "x86_64",
             "Use a Linux x86-64 workstation.")
-    require(Path(sys.prefix).resolve() == ROOT / "Runtime", "Start with bash Start_Ubuntu.sh")
+    require(Path(sys.prefix).resolve() == runtime.resolve(), "Start with bash Start_Ubuntu.sh")
     import torch, torchvision, cv2, av, numpy, pyarrow, rerun, rerun_cli, serial, rustypot, lerobot
     from lerobot.robots.so_follower import SO101Follower
     from lerobot.teleoperators.so_leader import SO101Leader
@@ -81,9 +83,14 @@ def environment(args):
         pass
     print("Free space %.1f GiB" % (shutil.disk_usage(ROOT).free / 2**30))
     print("Desktop session:", "detected" if os.getenv("DISPLAY") or os.getenv("WAYLAND_DISPLAY") else "not detected")
-    print("SSH client:", shutil.which("ssh") or "missing")
     print("Local modules imported. No hardware, display window, model or GPU server was opened.")
     if args.check_only:
+        return
+    bind(write, confirm)
+    if (STATE / "team.json").exists():
+        existing = read(STATE / "team.json")["team"]
+        require(not args.group or f"team{int(args.group):02d}" == existing, "This USB belongs to another team.")
+        print("Continuing", existing, "on the original USB.")
         return
     group = args.group or input("Enter your team number (1–6) > ").strip()
     require(group.isdigit() and 1 <= int(group) <= 6, "Pick a team number from 1 to 6.")
@@ -91,7 +98,7 @@ def environment(args):
     write(STATE / "team.json", {"team": group})
     _, folder = team()
     print("Working directory:", folder)
-    print("Next   ./Runtime/bin/python3 00_Getting_Started/check_devices.py")
+    print("Next   python3 00_Getting_Started/check_devices.py")
 
 
 def team():
@@ -131,10 +138,14 @@ def main(cmd, lesson):
         p.add_argument("--no-send", required=True, action="store_true",
                        help="Use a saved observation only. This tool never opens hardware.")
         p.add_argument("--episode", required=True, type=int)
+    if cmd == "deploy":
+        p.add_argument("--no-send", action="store_true", help="Live observations, no commanded motion")
     args = p.parse_args()
     os.umask(0o077)
     try:
-        with exclusive(STATE / "session.lock"):
+        if cmd != "check_environment":
+            require_original()
+        with exclusive(runtime.parent / "session.lock"):
             if cmd == "check_environment":
                 return lesson(None, None, args)
             name, folder = team()

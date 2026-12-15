@@ -12,6 +12,7 @@ import cv2
 import numpy as np
 
 from .main import confirm, digest, read, require, write
+from .drive import require_original
 
 JOINTS = ("shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll", "gripper")
 KEYS = [name + ".pos" for name in JOINTS]
@@ -185,6 +186,7 @@ def inspect_dataset(folder, args):
     if not args.export:
         return
     require(len(items) == COUNT, "Select exactly 50 distinct takes before export.")
+    require_original()
     confirm("EXPORT")
     dataset_id = hashlib.sha256(str(sources).encode()).hexdigest()[:16]
     root = folder / "exports" / dataset_id

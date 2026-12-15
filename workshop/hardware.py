@@ -13,6 +13,7 @@ import numpy as np
 
 from .main import STATION, ROOT, confirm, digest, read, require, station, write
 from .data import KEYS, FPS, indices, toggle, save_take, show, viewer
+from .drive import require_original
 
 ROLES = ("leader", "follower", "camera")
 CAL = STATION / "calibration"
@@ -52,7 +53,6 @@ def assign():
     require(re.fullmatch(r"[a-zA-Z0-9_-]{1,32}", cfg["station"]), "Invalid bench ID.")
     for role in ROLES:
         cfg[role] = input(f"Paste the labeled {role} device path > ").strip()
-    cfg["ssh_alias"] = input("Assigned training SSH alias, or Enter to set up later > ").strip() or None
     paths(cfg)
     confirm("SAVE")
     write(path, cfg)
@@ -223,6 +223,7 @@ def practice(mode, cfg, folder):
                     print("Recording. Press Enter to end.")
                 else:
                     active = False
+                    require_original()
                     take_id = save_take(folder, captured, tag, cfg["task"])
                     captured.clear()
                     print("S selects this take. R leaves it out. Q exits.")

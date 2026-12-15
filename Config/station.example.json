@@ -3,7 +3,6 @@
   "leader": null,
   "follower": null,
   "camera": null,
-  "ssh_alias": null,
   "frames_per_second": 30,
   "width": 640,
   "height": 480,

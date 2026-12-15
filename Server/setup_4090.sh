@@ -1,25 +1,35 @@
 #!/usr/bin/env bash
-# Instructor only. Run once on a dedicated Ubuntu GPU account before the class.
+# Lab hosts only. Pip operates inside a private GPU environment, never system Python.
 set -euo pipefail
 umask 077
-cd -- "$(dirname -- "$(realpath -- "$0")")"
-base="$HOME/so101-lab"
-if [ -e "$base" ]; then echo "Existing installation left untouched: $base"; exit 1; fi
-command -v uv >/dev/null || { echo "The instructor needs uv on the GPU host."; exit 1; }
-nvidia-smi --query-gpu=name --format=csv,noheader | grep 4090
-mkdir -m 700 "$base"
-cp session.py policy.py example.json "$base"
-cd "$base"
-uv venv --python 3.12 .venv
-uv pip install --python .venv/bin/python --torch-backend=cu128 \
-  "torch==2.10.0" "torchvision==0.25.0" "torchcodec==0.10.0" \
-  "lerobot[dataset]==0.7.1" "datasets==5.2.0" "av==15.1.0" "pyarrow==26.0.1"
-uv pip freeze --python .venv/bin/python > server.lock
-.venv/bin/python - <<'PY'
-import torch, policy
+cd -- "$(dirname -- "$(realpath -- "$0")")/.."
+unset PYTHONPATH PYTHONHOME CONDA_PREFIX VIRTUAL_ENV LD_LIBRARY_PATH
+base="$HOME/.cache/so101-lab"
+cpu="$base/$(cut -c1-16 tools/Runtime.sha256)/Runtime/bin/python3"
+gpu="$base/gpu-$(sha256sum Server/gpu.lock | cut -c1-16)"
+nvidia-smi --query-gpu=name --format=csv,noheader | grep 'RTX 4090'
+if [[ ! -e "$gpu/ready" ]]; then
+  echo "Preparing the RTX 4090 cache. The first preparation needs internet and local storage."
+  if [[ ! -x "$gpu/bin/python" ]]; then
+    "$cpu" -I -m venv --without-pip "$gpu"
+  fi
+  "$gpu/bin/python" -IB -c 'import sys; assert sys.prefix != sys.base_prefix and sys.version_info[:2] == (3, 12)'
+  "$cpu" -I -m pip --python "$gpu/bin/python" install --disable-pip-version-check \
+      --only-binary=:all: --extra-index-url https://download.pytorch.org/whl/cu128 -r Server/gpu.lock
+fi
+export TORCH_HOME="$base/vision"
+"$gpu/bin/python" -IB - <<'PY'
+from pathlib import Path
+import hashlib, torch
 from torchvision.models import ResNet18_Weights
-assert torch.cuda.is_available() and "4090" in torch.cuda.get_device_name(0)
-ResNet18_Weights.IMAGENET1K_V1.get_state_dict(progress=True, check_hash=True)
-print("CUDA:", torch.cuda.get_device_name(0))
+from lerobot.policies.act.modeling_act import ACTPolicy
+if not torch.cuda.is_available() or "RTX 4090" not in torch.cuda.get_device_name(0):
+    raise SystemExit("No assigned RTX 4090 on CUDA:0.")
+weights = ResNet18_Weights.IMAGENET1K_V1
+weights.get_state_dict(progress=True, check_hash=True)
+file = Path(torch.hub.get_dir()) / "checkpoints" / Path(weights.url).name
+if not hashlib.sha256(file.read_bytes()).hexdigest().startswith("f37072fd"):
+    raise SystemExit("Cached visual backbone mismatch.")
+print("Ready:", torch.cuda.get_device_name(0), torch.__version__)
 PY
-echo "Review example.json. Install the agreed identical preset as ~/so101-lab/class.json on each host."
+touch "$gpu/ready"

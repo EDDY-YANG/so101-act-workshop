@@ -1,16 +1,13 @@
-"""Run only in the team's private SSH account, from ~/so101-lab.
+"""One workstation, one real dataset, one bounded training job.
 
-'verify' and 'status' do not train. 'submit' checks the teacher's preset,
-starts one process with a unique job directory and never retries a POST.
+Only the controller in workshop/transfer.py starts this worker. The training
+data and initial result stay on the workstation until verification finishes.
 """
 from pathlib import Path
-import fcntl
 import hashlib
 import json
-import math
 import os
 import re
-import subprocess
 import sys
 import time
 
@@ -49,12 +46,17 @@ def preset():
             raise ValueError("Instructor must set the class preset first")
     if not (0 < p["learning_rate"] < 1 and p["chunk_size"] <= 100):
         raise ValueError("Invalid training preset")
+    fixed = {"batch_size": 8, "chunk_size": 30, "steps": 20000, "max_seconds": 3000,
+             "seed": 42, "learning_rate": 1e-5}
+    if p != fixed:
+        raise ValueError("Class preset differs from the published USB edition.")
     return p
 
 
 def train(job, work, data, cfg, info):
     """A short explicit LeRobot ACT training loop. Keep future actions out of inference."""
     import torch
+    sys.path.insert(0, str(BASE))
     import policy
     from lerobot.datasets.lerobot_dataset import LeRobotDataset
     from torch.utils.data import DataLoader
@@ -73,9 +75,12 @@ def train(job, work, data, cfg, info):
     optimizer = torch.optim.AdamW(model.parameters(), lr=cfg["learning_rate"], weight_decay=1e-4)
     steps = 0
     started = time.monotonic()
-    while steps < cfg["steps"] and time.monotonic() - started < cfg["max_seconds"]:
+    deadline = started + cfg["max_seconds"]
+    put(work / "clock.json", {"deadline": deadline})
+    # Stop scheduling new batches a little early. The parent enforces the outer deadline.
+    while steps < cfg["steps"] and time.monotonic() < deadline - 2:
         for batch in batches:
-            if steps >= cfg["steps"] or time.monotonic() - started >= cfg["max_seconds"]:
+            if steps >= cfg["steps"] or time.monotonic() >= deadline - 2:
                 break
             # Observe, predict, compare, improve. LeRobot masks padded chunk targets.
             x = policy.prepare(batch, stats, "cuda", training=True)
@@ -85,22 +90,32 @@ def train(job, work, data, cfg, info):
             optimizer.zero_grad(set_to_none=True)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 10, error_if_nonfinite=True)
+            if time.monotonic() >= deadline - 1:
+                break
             optimizer.step()
             steps += 1
-            if steps == 1 or steps % 25 == 0:
+            if steps == 1 or steps % 100 == 0:
                 event = dict(job=job, status="training", steps=steps, loss=loss.item(),
                              l1=terms["l1_loss"], seconds=round(time.monotonic()-started, 2))
                 put(work / "status.json", event)
+                print(f'{steps:5d}/{cfg["steps"]}    loss {loss.item():.5f}    {event["seconds"]:.1f} s', flush=True)
                 with (work / "loss.jsonl").open("a") as log:
                     print(json.dumps(event), file=log)
     if not steps:
         raise RuntimeError("No completed update")
     torch.cuda.synchronize()
-    record = dict(job=job, steps=steps, chunk_size=k, gpu=torch.cuda.get_device_name(0),
-                  training_seconds=round(time.monotonic()-started, 3),
+    elapsed = time.monotonic() - started
+    if elapsed > cfg["max_seconds"]:
+        raise RuntimeError("Time ceiling exceeded. This run does not qualify.")
+    put(work / "updates_done.json", {"steps": steps, "seconds": elapsed})
+    record = dict(stop_reason="step_target" if steps == cfg["steps"] else "time_limit",
+                  job=job, steps=steps, chunk_size=k, gpu=torch.cuda.get_device_name(0),
+                  training_seconds=round(elapsed, 3),
                   joints=info["features"]["action"]["names"], preset=cfg,
                   reached_steps=steps == cfg["steps"], dataset_sha256=sha(data / "manifest.json"))
     put(work / "status.json", dict(status="saving", **record))
+    del model, optimizer, batches
+    torch.cuda.empty_cache()
     staging = work / "partial"
     policy.save(model, staging, stats, record)
     # Reopen from disk before claiming completion. No optimizer state is exported.
@@ -112,53 +127,22 @@ def train(job, work, data, cfg, info):
     put(work / "status.json", dict(status="saved", **record))
 
 
-def main(action, job, fingerprint, approved=None):
-    os.umask(0o077)
-    if not re.fullmatch(r"team0[1-6]-[0-9a-f]{16}", job) or not re.fullmatch(r"[0-9a-f]{64}", fingerprint):
+
+def main(job, fingerprint):
+    if not re.fullmatch(r"team0[1-6]-[0-9a-f]{16}", job) or not re.fullmatch("[0-9a-f]{64}", fingerprint):
         raise ValueError("Invalid job reference")
-    work = BASE / "runs" / job
+    os.umask(0o077)
+    work = BASE.parent
     data = work / "dataset"
-    status = work / "status.json"
-    if action == "status":
-        event = json.loads(status.read_text())
-        if event["status"] in {"starting", "training", "saving"} and (work / "pid").exists():
-            try:
-                os.kill(int((work / "pid").read_text()), 0)
-            except ProcessLookupError:
-                event["status"] = "interrupted"
-        print(json.dumps(event))
-        return
-    if action == "worker":
-        try:
-            with (BASE / "gpu.lock").open("a") as lock:
-                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                cfg = json.loads((work / "preset.json").read_text())
-                train(job, work, data, cfg, verify(data, fingerprint))
-        except BaseException as error:
-            put(status, dict(job=job, status="failed", reason=str(error)[:300]))
-            raise
-        return
-    verify(data, fingerprint)
-    if action == "verify":
-        print(json.dumps(dict(job=job, manifest=fingerprint, episodes=50)))
-    elif action == "preview":
-        print(json.dumps({"settings": preset(), "sha": sha(BASE / "class.json")}))
-    elif action == "submit":
+    with (work / "started").open("x") as marker:
+        marker.write(job)
+    try:
         cfg = preset()
-        if sha(BASE / "class.json") != approved:
-            raise ValueError("Training preset changed. Review again.")
-        # Exclusive creation prevents a duplicate run after network interruptions.
-        with (work / "preset.json").open("x") as f:
-            json.dump(cfg, f)
-        put(status, dict(job=job, status="starting"))
-        with (work / "worker.log").open("w") as log:
-            proc = subprocess.Popen([sys.executable, __file__, "worker", job, fingerprint],
-                                    cwd=BASE, start_new_session=True, stdin=subprocess.DEVNULL,
-                                    stdout=log, stderr=subprocess.STDOUT)
-        (work / "pid").write_text(str(proc.pid))
-        print(job)
-    else:
-        raise ValueError("Unknown operation")
+        put(work / "status.json", {"status": "loading", "job": job})
+        train(job, work, data, cfg, verify(data, fingerprint))
+    except BaseException as error:
+        put(work / "status.json", {"job": job, "status": "failed", "reason": str(error)[:300]})
+        raise
 
 
 if __name__ == "__main__":
