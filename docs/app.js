@@ -7,7 +7,7 @@ const icon = (asset,alt='') => '<img src="assets/'+asset+'.png" alt="'+alt+'">';
 const links = sources => sources ? '<div class="links">'+sources.map(([text,url])=>link(url,text+' ↗')).join('')+'</div>':'';
 const escapeHTML = x => x.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 function commands(lines){
- return (lines||[]).map(file=>'<div class="line"><code>'+escapeHTML(file.startsWith('bash ')?file:'./Runtime/bin/python3 '+file)+'</code><button type="button" data-copy>Copy</button></div>').join('');
+ return (lines||[]).map(file=>'<div class="line"><code>'+escapeHTML(file.startsWith('bash ')?file:'python3 '+file)+'</code><button type="button" data-copy>Copy</button></div>').join('');
 }
 function home(){
  document.title = 'Workshop 1 · Fundamentals of Robot Learning';
@@ -16,12 +16,14 @@ function home(){
  '<div class="controls"><a class="btn" href="#hardware">Start the workshop <span>→</span></a><a class="btn alt" href="'+sdk+'">Download SDK ↓</a></div>'+
  '<div class="meta">Ubuntu 22.04 · x86-64 · 633 MiB &nbsp; '+link(repo+'/releases/latest','Release notes')+'</div></div>'+
  icon('demonstrate','A student moves the dark leader while a white follower reaches for a red cube')+'</section>'+
- '<section id="chapters"><div class="heading"><h2>Chapters</h2>'+link('slides.html','View all 22 slides ↗')+'</div>'+
+ '<section class="usb"><h2>One USB drive, three stops</h2><p>Open the same SDK folder in a terminal on each computer.</p><ol><li>Student PC · Set up and collect 50 takes'+commands(['bash Start_Ubuntu.sh'])+'</li><li>RTX 4090 · Train and save back to USB'+commands(['bash Start_4090.sh'])+'</li><li>Original robot · Check before motion'+commands(['bash Deploy.sh'])+'</li></ol></section>'+
+ '<section id="chapters"><div class="heading"><h2>Chapters</h2>'+link('slides.html','View all 45 slides ↗')+'</div>'+
  course.map((c,i)=>'<a class="row" href="#'+c.slug+'"><span class="number">'+num(i)+'</span>'+icon(c.icon)+'<div><h3>'+c.title+'</h3><p>'+c.intro+'</p></div><span class="arrow" aria-hidden="true">→</span></a>').join('')+'</section>'+
- '<p class="exit"><strong>Before the lab</strong> &nbsp; Have your tutor check the physical station and the assigned training host. Read the '+link(repo+'/blob/main/VERIFICATION.md','software verification notes')+' before operating the arms. The second workshop covers physical policy evaluation.</p>';
+ '<p class="exit"><strong>Before the lab</strong> &nbsp; Have your tutor check the physical station and the assigned training host. Read the '+link(repo+'/blob/main/VERIFICATION.md','software verification notes')+' before operating the arms. Carry one USB drive between both computers. The formal pick-and-place challenge follows in Workshop 2.</p>';
 }
 function renderStep(s,i,n){
  return '<section id="s'+(i+1)+'"><div class="over">'+num(n)+' / '+num(i)+'</div><h2>'+s.name+'</h2><p>'+s.body+'</p>'+
+ (s.example==='rr'?'<figure><a href="assets/rerun.png">'+icon('rerun','Rerun showing the public SO-101 episode on one timeline')+'</a><figcaption>Actual Rerun viewer, using a public recording from zaringleb. Select the image to enlarge.</figcaption></figure>':s.example==='trace'?'<figure>'+icon('grippertrace','Target and measured gripper opening over time')+'<div class="film">'+['wrist1','wrist2','wrist3'].map((v,k)=>'<div>'+icon(v,'Recorded wrist view at '+(6+k*3)+' seconds')+'<small>'+(6+k*3)+' s</small></div>').join('')+'</div><figcaption>Episode 0, wrist camera. Source images by zaringleb, Apache 2.0. The classroom station uses a fixed camera.</figcaption></figure>':'')+
  (s.list?'<ol>'+s.list.map(v=>'<li>'+v+'</li>').join('')+'</ol>':'')+
  (s.table?'<table>'+s.table.map((r,j)=>'<tr>'+r.map(v=>j?'<td>'+v+'</td>':'<th scope="col">'+v+'</th>').join('')+'</tr>').join('')+'</table>':'')+
  (s.tutor?'<div class="tutor"><strong>With your tutor</strong><p>'+s.tutor+'</p></div>':'')+

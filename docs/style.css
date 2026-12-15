@@ -102,3 +102,11 @@ footer .shell{gap:12px}footer span{display:none}.links{gap:9px}
 @media print{header,footer,aside,.line button,.quiz,.stepnav,.controls{display:none}.layout{display:block}.chaptertop{padding:0}article section,pre,table{break-inside:avoid}.shell{width:100%}}
 
 @media(max-width:440px){.mast nav{gap:10px}.mast nav a{font-size:12px}.logo{font-size:15px!important}.mast{height:60px}.logo i{margin-right:6px}}
+
+.usb{margin:0 0 52px;padding:26px 0 3px;border-top:1px solid var(--line)}
+.usb h2{font-size:26px;margin:0 0 7px}.usb p,figcaption{color:var(--mid);font-size:15px}
+.usb ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding:0;margin:17px 0 0;list-style:none}
+.usb li{font-size:15px;font-weight:bold;margin:0;padding:0}.usb code{font-size:14px;font-weight:400}.usb .line{margin:10px 0}
+figure{margin:24px 0}figure img{display:block;width:100%;height:auto}figure figcaption{margin-top:7px;font-size:14px}
+.film{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center}
+@media(max-width:940px){.usb ol{grid-template-columns:1fr;gap:10px}.usb{margin:0 0 24px}.usb .line{margin:4px 0}}
