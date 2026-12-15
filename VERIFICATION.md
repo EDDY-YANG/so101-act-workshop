@@ -17,6 +17,12 @@ A separate 4090 diagnostic used one public episode as a source for ten shuffled 
 
 ## Reproduce the offline checks
 
+### Physical USB follow-up · 16 December 2026
+
+The USB build launched from an actual writable exFAT flash drive on the RTX 4090 computer using a fresh local CPU cache. It recorded a team binding, opened the single public 533-frame take and wrote a Rerun recording to USB. It refused to export one take as 50. Both the training launcher and deployment check refused to proceed without a completed export. An independent temporary save and reload of the randomly initialised model reproduced the same prediction. These checks used no class hardware and never ran an optimiser update. The two-computer handover with a trained policy remains a separate acceptance test.
+
+### Reproduction steps
+
 Run `bash Start_Ubuntu.sh --check-only` and `python3 -IB tests/check_entries.py`. For the data round trip, put the two files from [the fixed public revision](https://huggingface.co/datasets/zaringleb/pick_cube_homelab_so101/tree/ea3df08b283188a77653d90585567085d97a215a) in an isolated directory named `example` outside the team datasets. Save `videos/chunk-000/observation.images.top/episode_000000.mp4` as `one.mp4` and `data/chunk-000/episode_000000.parquet` as `one.parquet`. The test verifies both SHA-256 sums and refuses to overwrite an existing result.
 
 ```bash
