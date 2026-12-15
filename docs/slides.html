@@ -9,6 +9,7 @@
 <div class="rail"><button id="prev">← Previous</button><span aria-live="polite" id="counter"></span><button id="next">Next →</button></div>
 <small>Use the arrow keys to change slides. © 2026 Yang Taige. All rights reserved.</small></main>
 <script>
+if(location.protocol==='file:')location.replace('deck.html');
 const frame=document.querySelector('iframe'),prev=document.getElementById('prev'),next=document.getElementById('next');
 let n=1,max=45;
 function fit(){frame.style.transform='scale('+(frame.parentElement.clientWidth/1280)+')'}

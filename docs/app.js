@@ -14,7 +14,7 @@ function home(){
  page.innerHTML = '<section class="hero"><div><div class="flag">SO-101 &nbsp; / &nbsp; Workshop 1</div><h1>Fundamentals of<br><span>Robot Learning</span><b></b></h1>'+
  '<p>Can you teach a robot to pick up a cube? Build a pair of arms, choose 50 demonstrations and train your first ACT policy.</p>'+
  '<div class="controls"><a class="btn" href="#hardware">Start the workshop <span>→</span></a><a class="btn alt" href="'+sdk+'">Download SDK ↓</a></div>'+
- '<div class="meta">Ubuntu 22.04 · x86-64 · 633 MiB &nbsp; '+link(repo+'/releases/latest','Release notes')+'</div></div>'+
+ '<div class="meta">Ubuntu 22.04 · x86-64 · about 650 MiB &nbsp; '+link(repo+'/releases/latest','Release notes')+'</div></div>'+
  icon('demonstrate','A student moves the dark leader while a white follower reaches for a red cube')+'</section>'+
  '<section class="usb"><h2>One USB drive, three stops</h2><p>Open the same SDK folder in a terminal on each computer.</p><ol><li>Student PC · Set up and collect 50 takes'+commands(['bash Start_Ubuntu.sh'])+'</li><li>RTX 4090 · Train and save back to USB'+commands(['bash Start_4090.sh'])+'</li><li>Original robot · Check before motion'+commands(['bash Deploy.sh'])+'</li></ol></section>'+
  '<section id="chapters"><div class="heading"><h2>Chapters</h2>'+link('slides.html','View all 45 slides ↗')+'</div>'+

@@ -8,6 +8,8 @@
 
 Yang Taige · First-year engineering · Ubuntu 22.04 x86-64
 
+**Working offline?** Open [the lab guide](docs/index.html) or [the 45-page lecture](docs/deck.html) in a browser from the extracted USB folder. The instructor should prepare the GPU computer before class. The local material needs no sign-in.
+
 Teach a real arm to pick up a cube. Your team chooses **50 demonstrations**, inspects the recordings in Rerun and takes the same USB drive to its assigned RTX 4090. Bring the saved policy to Workshop 2 for supervised evaluation.
 
 [**Download the Ubuntu SDK**](https://github.com/EDDY-YANG/so101-act-workshop/releases/latest/download/SO101_ACT_Workshop_Ubuntu22_x86_64.tar.gz) · [Release notes and checksum](https://github.com/EDDY-YANG/so101-act-workshop/releases/latest) · [Tutor setup](TUTOR.md) · [中文速查](QUICKSTART.zh.md)
