@@ -1,0 +1,11 @@
+{
+  "station": "bench03",
+  "leader": null,
+  "follower": null,
+  "camera": null,
+  "ssh_alias": null,
+  "frames_per_second": 30,
+  "width": 640,
+  "height": 480,
+  "task": "Pick up the cube and place it in the fixed container."
+}

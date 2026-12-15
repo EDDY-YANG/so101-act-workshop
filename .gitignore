@@ -1,0 +1,17 @@
+Runtime/
+Data/
+Datasets/
+Models/
+State/
+Station/
+__pycache__/
+*.py[cod]
+*.partial
+*.tar.gz
+*.safetensors
+*.rrd
+.env
+.venv/
+*.log
+*.pem
+*.key

@@ -1,0 +1,8 @@
+{
+  "batch_size": 8,
+  "chunk_size": 30,
+  "steps": 5000,
+  "max_seconds": 2700,
+  "seed": 42,
+  "learning_rate": 0.00001
+}
