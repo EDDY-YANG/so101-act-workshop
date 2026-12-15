@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workshop 1 slides · SO-101 Lab</title><link rel="stylesheet" href="style.css">
+<style>body{min-height:100vh}.rail{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0}.frame{width:100%;aspect-ratio:16/9;overflow:hidden;outline:1px solid var(--line);position:relative}.frame iframe{width:1280px;height:720px;border:none;position:absolute;left:0;top:0;transform-origin:top left}.viewer{width:min(96vw,1280px,calc((100vh - 155px) * 16 / 9));margin:20px auto}.rail button{border:1px solid #d2d9e9;background:white;color:var(--link);font-weight:bold;padding:7px 14px;border-radius:5px}.rail button:disabled{opacity:.45;cursor:default}.rail a{font-size:15px;font-weight:600;text-decoration:none}#counter{font:700 17px monospace}small{display:block;color:var(--mid);font-size:13px}</style>
+<link rel="icon" href="assets/action.png"></head>
+<body><main class="viewer"><div class="rail"><a href="./">← Workshop 1</a><a href="deck.html">All pages</a></div>
+<div class="frame"><iframe src="deck.html" title="Fundamentals of Robot Learning lecture slides"></iframe></div>
+<div class="rail"><button id="prev">← Previous</button><span aria-live="polite" id="counter"></span><button id="next">Next →</button></div>
+<small>Use the arrow keys to change slides. © 2026 Yang Taige. All rights reserved.</small></main>
+<script>
+const frame=document.querySelector('iframe'),prev=document.getElementById('prev'),next=document.getElementById('next');
+let n=1,max=22;
+function fit(){frame.style.transform='scale('+(frame.parentElement.clientWidth/1280)+')'}
+function slide(i){n=Math.max(1,Math.min(max,i||1));frame.contentWindow.scrollTo(0,720*(n-1));prev.disabled=n===1;next.disabled=n===max;document.getElementById('counter').textContent=n+' / '+max;history.replaceState(null,'','#'+n)}
+function key(e){if(e.key==='ArrowRight')slide(n+1);if(e.key==='ArrowLeft')slide(n-1)}
+frame.onload=()=>{const doc=frame.contentDocument;max=doc.querySelectorAll('section').length;doc.documentElement.style.overflow='hidden';doc.addEventListener('keydown',key);fit();slide(Number(location.hash.slice(1)))};
+prev.onclick=()=>slide(n-1);next.onclick=()=>slide(n+1);
+window.addEventListener('resize',fit);document.addEventListener('keydown',key);fit();
+</script></body></html>

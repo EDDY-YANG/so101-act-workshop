@@ -4,6 +4,8 @@
 
 **Workshop 1 · Fundamentals of Robot Learning**
 
+[Start the five chapters](https://eddy-yang.github.io/so101-act-workshop/) · [Assembly lesson](https://eddy-yang.github.io/so101-act-workshop/#hardware/4) · [Full slide deck](https://eddy-yang.github.io/so101-act-workshop/slides.html)
+
 Yang Taige · First-year engineering · Ubuntu 22.04 x86-64
 
 Teach a real arm to pick up a cube. Your team chooses **50 demonstrations**, inspects the recordings in Rerun and submits one ACT training job to its assigned RTX 4090. Bring the saved policy to Workshop 2 for supervised evaluation.
