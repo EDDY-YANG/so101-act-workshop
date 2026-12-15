@@ -4,7 +4,7 @@
 
 **Workshop 1 · Fundamentals of Robot Learning**
 
-[Start the five chapters](https://eddy-yang.github.io/so101-act-workshop/) · [Assembly lesson](https://eddy-yang.github.io/so101-act-workshop/#hardware/4) · [Full slide deck](https://eddy-yang.github.io/so101-act-workshop/slides.html)
+[Start the five chapters](https://eddy-yang.github.io/so101-act-workshop/) · [Assembly lesson](https://eddy-yang.github.io/so101-act-workshop/#hardware/4) · [Canva · 22 slides](https://canva.link/qcbpaupaud1x8tw) · [Web slides](https://eddy-yang.github.io/so101-act-workshop/slides.html)
 
 Yang Taige · First-year engineering · Ubuntu 22.04 x86-64
 

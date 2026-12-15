@@ -100,3 +100,5 @@ code,pre{font-size:13px}.line{padding:11px;gap:4px}td,th{padding:8px 5px;font-si
 footer .shell{gap:12px}footer span{display:none}.links{gap:9px}
 }
 @media print{header,footer,aside,.line button,.quiz,.stepnav,.controls{display:none}.layout{display:block}.chaptertop{padding:0}article section,pre,table{break-inside:avoid}.shell{width:100%}}
+
+@media(max-width:440px){.mast nav{gap:10px}.mast nav a{font-size:12px}.logo{font-size:15px!important}.mast{height:60px}.logo i{margin-right:6px}}
