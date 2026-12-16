@@ -4,15 +4,27 @@
 
 **Workshop 1 · Fundamentals of Robot Learning**
 
-[Five chapters](https://eddy-yang.github.io/so101-act-workshop/) · [Assembly photo guide](https://eddy-yang.github.io/so101-act-workshop/#hardware/4) · [USB and local files](https://eddy-yang.github.io/so101-act-workshop/#storage) · [Canva · 45 slides](https://canva.link/4eb1jiq3jo7ywtd) · [Web slides](https://eddy-yang.github.io/so101-act-workshop/slides.html)
+[Five chapters](https://eddy-yang.github.io/so101-act-workshop/) · [Assembly photo guide](https://eddy-yang.github.io/so101-act-workshop/#hardware/4) · [USB and local files](https://eddy-yang.github.io/so101-act-workshop/#storage) · [Intro · 12 slides](https://eddy-yang.github.io/so101-act-workshop/slides.html?intro) · [Workshop 1 · 99 slides](https://eddy-yang.github.io/so101-act-workshop/slides.html)
 
 Yang Taige · First-year engineering · Ubuntu 22.04 x86-64
 
-**Working offline?** Open [the lab guide](docs/index.html) or [the 45-page lecture](docs/deck.html) in a browser from the extracted USB folder. The instructor should prepare the GPU computer before class. The local material needs no sign-in.
+**Using a USB drive?** Open [the lab guide](docs/index.html) or [the slide reader](docs/deck.html) from this revision. Previously released SDK archives retain their original pages. The offline reader uses still images. Visit the course site for animation and interactive 3D. The instructor prepares the GPU computer before class.
 
 Teach a real arm to pick up a cube. Your team chooses **50 demonstrations**, inspects the recordings in Rerun and takes the same USB drive to its assigned RTX 4090. Bring the saved policy to Workshop 2 for supervised evaluation.
 
 [**Download the Ubuntu SDK**](https://github.com/EDDY-YANG/so101-act-workshop/releases/latest/download/SO101_ACT_Workshop_Ubuntu22_x86_64.tar.gz) · [Release notes and checksum](https://github.com/EDDY-YANG/so101-act-workshop/releases/latest) · [Tutor setup](TUTOR.md) · [中文速查](QUICKSTART.zh.md)
+
+## Engineering Challenge 1
+
+[Watch the centre pick and rotate the 3D station](https://eddy-yang.github.io/so101-act-workshop/#station) · [Intro slide 10](https://eddy-yang.github.io/so101-act-workshop/slides.html?intro#10) · [Workshop 1 slide 10](https://eddy-yang.github.io/so101-act-workshop/slides.html#10)
+
+The 7.2-second MuJoCo simulation follows a programmed path. Blender renders one pick from the centre of the grid. In Workshop 2, a trained policy gets one attempt at each of 20 common starting positions. Keep the bucket fixed. Count only cubes that stay inside after release. Each success earns five percentage points.
+
+<a href="https://eddy-yang.github.io/so101-act-workshop/#kit"><img src="docs/assets/kit.png" alt="Team inventory. Five panels, eight corner brackets, two clamps, M4 hardware, a black leader and a white follower."></a>
+
+[Team kit](https://eddy-yang.github.io/so101-act-workshop/#kit) · [Parts list](docs/assets/workshop/BOM.csv) · [3D scene](docs/assets/workshop/station.glb) · [Assembly guide](docs/assets/workshop/Workshop_Build.pdf) · [Fixture drawings and printable parts](docs/assets/workshop/SO101_Fixture.zip)
+
+A team uses seven sheets to make five finished panels. The 25 M4 sets include 16 for the walls, seven for the deck and cup seat, and two for the arm clamps. The front camera and its stand are supplied separately. The SDK captures one fixed front RGB stream at 640 × 480 and 30 Hz. The wrist camera is an optional accessory. Check fit, reach and visibility at the real bench before use.
 
 > **First classroom build.** Software checks are listed in [verification](VERIFICATION.md). A tutor must commission each real station before use. No robot is moved during installation. The physical lab needs a configured leader, follower, camera, accessible stop and supervised workspace.
 

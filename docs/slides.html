@@ -1,21 +1,21 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Workshop 1 slides · SO-101 Lab</title><link rel="stylesheet" href="style.css">
-<style>body{min-height:100vh}.rail{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0}.frame{width:100%;aspect-ratio:16/9;overflow:hidden;outline:1px solid var(--line);position:relative}.frame iframe{width:1280px;height:720px;border:none;position:absolute;left:0;top:0;transform-origin:top left}.viewer{width:min(96vw,1280px,calc((100vh - 155px) * 16 / 9));margin:20px auto}.rail button{border:1px solid #d2d9e9;background:white;color:var(--link);font-weight:bold;padding:7px 14px;border-radius:5px}.rail button:disabled{opacity:.45;cursor:default}.rail a{font-size:15px;font-weight:600;text-decoration:none}#counter{font:700 17px monospace}small{display:block;color:var(--mid);font-size:13px}</style>
-<link rel="icon" href="assets/action.png"></head>
-<body><main class="viewer"><div class="rail"><a href="./">← Workshop 1</a><a href="https://canva.link/4eb1jiq3jo7ywtd">Canva slides ↗</a><a href="deck.html">All pages</a></div>
-<div class="frame"><iframe src="deck.html" title="Fundamentals of Robot Learning lecture slides"></iframe></div>
-<div class="rail"><button id="prev">← Previous</button><span aria-live="polite" id="counter"></span><button id="next">Next →</button></div>
-<small>Use the arrow keys to change slides. © 2026 Yang Taige. All rights reserved.</small></main>
-<script>
-if(location.protocol==='file:')location.replace('deck.html');
-const frame=document.querySelector('iframe'),prev=document.getElementById('prev'),next=document.getElementById('next');
-let n=1,max=45;
-function fit(){frame.style.transform='scale('+(frame.parentElement.clientWidth/1280)+')'}
-function slide(i){n=Math.max(1,Math.min(max,i||1));frame.contentWindow.scrollTo(0,720*(n-1));prev.disabled=n===1;next.disabled=n===max;document.getElementById('counter').textContent=n+' / '+max;history.replaceState(null,'','#'+n)}
-function key(e){if(e.key==='ArrowRight')slide(n+1);if(e.key==='ArrowLeft')slide(n-1)}
-frame.onload=()=>{const doc=frame.contentDocument;max=doc.querySelectorAll('section').length;doc.documentElement.style.overflow='hidden';doc.addEventListener('keydown',key);fit();slide(Number(location.hash.slice(1)))};
-prev.onclick=()=>slide(n-1);next.onclick=()=>slide(n+1);
-window.addEventListener('resize',fit);document.addEventListener('keydown',key);fit();
-</script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robot Learning · SO-101 Lab</title>
+<link rel="icon" href="assets/action.png"><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="station.css"><link rel="stylesheet" href="slides.css">
+<script defer src="station.js"></script><script defer src="pages.js"></script><script defer src="slides.js"></script>
+</head>
+<body>
+<main class="reader">
+<header class="book-top"><a href="index.html" class="logo" aria-label="SO-101 Lab home"><i aria-hidden="true"></i>SO-101<span>LAB</span></a>
+<nav aria-label="Slides"><a id="short" href="slides.html?intro">Intro · 12</a><a id="long" href="slides.html">Workshop 1 · 99</a><a id="mode" href="deck.html">All pages</a></nav></header>
+<div id="book"></div>
+<nav class="pager" aria-label="Current slide">
+<button id="prev" aria-label="Previous slide">← <span>Previous</span></button>
+<label><span>Slide </span><select id="picker" aria-label="Go to slide"></select></label>
+<button id="next" aria-label="Next slide"><span>Next</span> →</button></nav>
+<div class="jump"><a id="guide" href="index.html">Workshop guide →</a><a href="index.html#kit">Parts list</a><a href="index.html#station">3D station</a><a href="sources.html">Credits</a></div>
+<div class="media-note">Copyright (c) 2026 Yang Taige. All rights reserved. Videos and frames are for on-site viewing only. <a href="https://github.com/EDDY-YANG/so101-act-workshop/blob/main/MEDIA_RIGHTS.md">Media terms</a></div>
+<noscript>Enable JavaScript to read the slides.</noscript></main></body></html>

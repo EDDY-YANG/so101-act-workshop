@@ -28,8 +28,9 @@ function home(){
    <div class="controls">${link('#hardware','Start the workshop '+arrow,'btn')}${link(sdk,'Download SDK ↓','btn alt')}</div></div>
    <div class="heroart">${img('daisy','The white SO-101 gripper holds a daisy')}</div>
  </section>
- <section id="chapters" class="map"><div class="heading"><h2>Workshop map</h2>${link('slides.html','View 45 slides ↗')}</div>
- <ol class="journey">${course.map((c,i)=>`<li><a class="row" href="#${c.slug}"><div class="chapter-art">${art(['kit','demonstrate','network','collect','deploy'][i])}</div>
+ ${watchBlock()}
+ <section id="chapters" class="map"><div class="heading"><h2>Workshop map</h2><div class="quick-path">${link('slides.html?intro','Intro · 12 slides ↗')}${link('slides.html','Workshop 1 · 99 slides ↗')}</div></div>
+ <ol class="journey">${course.map((c,i)=>`<li><a class="row" href="#${c.slug}"><div class="chapter-art">${art(['kit-icon','demonstrate','network','collect','deploy'][i])}</div>
  <div><span class="number">${num(i)}</span><h3>${chapterNames[i]}</h3><p>${outcomes[i]}</p></div></a></li>`).join('')}</ol>
  </section>
  <div class="welcome">${avatar('wave')}<div><h2>Before you start</h2><p>Download the Ubuntu 22.04 x86-64 SDK onto your team’s USB drive. Extract it there and open the same folder on both computers.</p></div>
@@ -121,6 +122,7 @@ function content(c,i,j){
  const warning=s.tutor?say('pause',s.tutor,'With your tutor'):'';
  const photo=s.name==='Open your kit'?`<div class="parts">${enlarge(at('kit-parts.jpg'),'SO-101 kit with sorted printed parts and individual servo boxes')}<div><h3>Sort your parts</h3>${steps}</div></div><details><summary>See the labelled component diagram</summary>${enlarge('assets/hardware_labeled.png','Illustrated parts breakdown with encoder, board, servo, camera and gripper labels')}</details>`:steps;
  return `<p class="lead">${s.body}</p>
+ ${first?`<figure class="kit-mini">${enlarge('assets/kit.png',inventoryAlt)}<figcaption>${link('#kit','Check your team’s kit and parts list →')}</figcaption></figure>`:i===2&&j===0?watchBlock(true):i===4&&j===5?`<div class="quick-path">${link('#station','See the test and scoring rules →')}</div>`:''}
  ${flow(diagrams[i][j],mode)}
  ${warning || say(j===0?'wave':'explain',checkpoints[i][j])}
  ${cal?gallery('Compare both arms',posePhotos):''}
@@ -155,7 +157,7 @@ function sidebar(i,step){
  const id=n<c.steps.length?n+1:n===c.steps.length?'read':'quiz';
  return `<li><a href="${loc(k,id)}" ${id===step?'aria-current="step"':''}><span>${typeof id==='number'?num(n):id==='read'?'+':'?'}</span>${t}</a></li>`;
  }).join('')}</ol>`:''}</div>`).join('')}</nav></details>
- <div class="side-links">${link(sdk,'Download SDK ↓')}${link('slides.html','45 slides ↗')}</div></aside>`;
+ <div class="side-links">${link(sdk,'Download SDK ↓')}${link('#kit','Team kit')}${link('#station','3D station')}${link('slides.html','99 slides ↗')}</div></aside>`;
 }
 
 function lesson(c,i,step,part){
@@ -186,7 +188,8 @@ function route(){
  const c=course[i];
  const step=['quiz','read'].includes(id)?id:(c && c.steps[Number(id)-1]?Number(id):1);
  const part=Math.max(0,assemblyStages.findIndex(a=>a.id===stage));
- page.innerHTML=slug==='storage'?storageGuide():i<0?home():lesson(c,i,step,part);
+ page.innerHTML=slug==='kit'?kitPage():slug==='station'?stationPage():slug==='storage'?storageGuide():i<0?home():lesson(c,i,step,part);
+ bindStation();
  if(page.querySelector('.reading'))readFrame(1);
  const slider=document.getElementById('chunk');
  if(slider)slider.oninput=()=>document.getElementById('horizon').textContent=slider.value+' targets cover '+(slider.value/30).toFixed(2)+' s';

@@ -1,6 +1,6 @@
 # SO-101 学生上机卡 ｜ U 盘版
 
-断网时直接用浏览器打开 U 盘里的 `docs/index.html` 进入分章教程，或打开 `docs/deck.html` 阅读 45 页课件。GPU 主机须在课前完成环境缓存。
+断网时直接用浏览器打开 U 盘里的 `docs/index.html` 进入分章教程，或打开 `docs/deck.html` 阅读本版 99 页完整课件。已发行的旧 SDK 保留发行时的课件。新版[导论 12 页](https://eddy-yang.github.io/so101-act-workshop/slides.html?intro)和[完整课堂 99 页](https://eddy-yang.github.io/so101-act-workshop/slides.html)的第 4 页是[物料表](https://eddy-yang.github.io/so101-act-workshop/#kit)，第 10 页是[入桶仿真和三维工位](https://eddy-yang.github.io/so101-act-workshop/#station)。离线网页用静态图。在线仿真展示固定轨迹，实际评分在 Workshop 2 用同一组 20 个起点进行，每个位置一次。GPU 主机须在课前完成环境缓存。
 
 **只带一只本组 U 盘，往返两个工位。** 建议使用 32 GB 或更大的 exFAT 或 ext4 U 盘，并提前按实际录制时长检查容量。不要为了上课格式化已有数据的盘。
 

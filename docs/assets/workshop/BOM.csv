@@ -1,0 +1,28 @@
+Group,Item,Quantity,Unit,Notes
+SO-ARM101,Black leader and white follower,1,pair,SO-ARM101 Pro unassembled kit
+Cameras,Fixed front RGB camera,1,unit,Sourced separately for the SDK
+Cameras,Front camera stand,1,unit,Sourced separately
+Cameras,Wrist RGB camera,1,unit,Seeed 100079619 optional view outside the single-view training stream
+Cameras,Wrist camera mount,1,unit,Verify hole spacing against actual unit
+Base,A_Base_x3,3,sheet,Laminate into one finished base
+Walls,B_Long_Title,1,sheet,3 mm stock
+Walls,C_Long_Blank,1,sheet,3 mm stock
+Walls,D_End,1,sheet,3 mm stock
+Walls,E_Cables,1,sheet,3 mm stock
+Fixtures,Corner_M4,8,part,Two per corner
+Fixtures,ArmClamp,2,part,Hold the follower base
+Task,Cube32,1,part,Red
+Task,Cup,1,part,Teal
+Task,CupSeat,1,part,Fixed in front of grid
+Task,8 by 8 grid,1,grid,Print or score at 30 mm pitch
+Fasteners,M4 x 16,16,screw,Side walls
+Fasteners,M4 x 20,7,screw,Four on deck and three on cup seat
+Fasteners,M4 x 45,2,screw,Arm clamps
+Fasteners,M4 hex nut,25,nut,One per screw
+Fasteners,M4 wide washer,25,washer,12 x 1 mm
+Fasteners,M4 washer,25,washer,9 x 0.8 mm
+Pads,Rubber feet,10,part,20 mm diameter by 9 mm high
+Pads,Grip pad,2,part,20 by 9 mm
+Class,Team USB drive,1,unit,Use the same drive throughout
+Class,Ubuntu PC,1,unit,At the bench
+Class,RTX 4090 workstation,1,allocation,Prepared in advance
