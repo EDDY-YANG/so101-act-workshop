@@ -1,8 +1,8 @@
 const lecturePages = [
  {
-  "title": "Robot Learning",
+  "title": "Introduction to Robotics and Automation: Robot Learning",
   "guide": "",
-  "text": "Robot Learning\n10-Minute Intro\nA hands-on workshop for first-year engineering students\nYang Taige\nThe University of Hong Kong\nBEng in Mechanical Engineering\nExpected graduation in June 2027"
+  "text": "Introduction to\nRobotics and Automation:\nRobot Learning\nA hands-on workshop for first-year engineering students\nYang Taige\nThe University of Hong Kong\nBEng in Mechanical Engineering\nExpected graduation in June 2027"
  },
  {
   "title": "Watch the gripper",
