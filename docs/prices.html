@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parts &amp; prices · SO-101 Lab</title>
+<meta name="description" content="Purchasing checklist, supplier links and an editable class budget for six SO-ARM101 teams.">
+<link rel="icon" href="assets/action.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="prices.css">
+<script src="prices.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="shell mast">
+  <a href="index.html" class="logo"><i aria-hidden="true"></i>SO-101<span>LAB</span></a>
+  <nav><a href="index.html#kit"><span lang="en">Team kit</span><span lang="zh-CN">工位清单</span></a><a href="?zh" id="language" hreflang="zh-CN">中文</a></nav>
+</div></header>
+<main class="shell">
+<div class="intro">
+  <div>
+    <div class="flag"><span lang="en">Workshop 1 · 16 Dec 2026 · CNY</span><span lang="zh-CN">Workshop 1 · 2026 年 12 月 16 日 · 人民币</span></div>
+    <h1><span lang="en">Parts &amp; prices</span><span lang="zh-CN">采购清单与价格</span></h1>
+    <p><span lang="en">Six stations for 30 students. Each team builds one black leader, one white follower and a test station.</span><span lang="zh-CN">30 人分 6 组。每组装配一台黑色主臂、一台白色从臂和一套实验工位。</span></p>
+    <div class="links-row"><a href="assets/workshop/Prices.csv" download><span lang="en">Prices CSV ↓</span><span lang="zh-CN">班级价格表 CSV ↓</span></a><a href="assets/workshop/BOM.csv" download><span lang="en">One-team BOM ↓</span><span lang="zh-CN">单组装配清单 ↓</span></a><a href="#estimate"><span lang="en">Add quotes</span><span lang="zh-CN">补充报价</span> ↓</a></div>
+  </div>
+  <a href="index.html#kit"><img src="assets/kit.png" alt="SO-101 kit / SO-101 工位物料"></a>
+</div>
+<div class="totals">
+  <div><small><span lang="en">Class subtotal</span><span lang="zh-CN">全班小计</span></small><b>¥9,144</b></div>
+  <div><small><span lang="en">Per team</span><span lang="zh-CN">每组分摊</span></small><b>¥1,524</b></div>
+  <div><small><span lang="en">Per student</span><span lang="zh-CN">每人分摊</span></small><b>¥304.80</b></div>
+  <p><span lang="en">Includes the wrist camera. The fixed front camera, stand and USB drive are priced separately below.</span><span lang="zh-CN">含腕部相机。采集必需的固定前视相机、桌面支架和 U 盘在下方单独计价。</span></p>
+</div>
+<section>
+<h2><span lang="en">Arms and station materials</span><span lang="zh-CN">机械臂与工位材料</span></h2>
+<p><span lang="en">Confirm bulk pricing and box contents with the seller. Search links open a category. Unit prices for those items are planning estimates.</span><span lang="zh-CN">天猫价格按单件优惠记录，批量价和随箱配件需向卖家确认。标有“搜索”的链接按关键词查找，对应金额为备料估价。</span></p>
+<table>
+  <thead><tr><th><span lang="en">Item</span><span lang="zh-CN">物料</span></th><th><span lang="en">Specifications &amp; links</span><span lang="zh-CN">基本参数与链接</span></th><th><span lang="en">Unit price</span><span lang="zh-CN">单价</span></th><th><span lang="en">Quantity</span><span lang="zh-CN">采购量</span></th><th><span lang="en">Class cost</span><span lang="zh-CN">全班金额</span></th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row"><span lang="en">SO-ARM101 Pro</span><span lang="zh-CN">SO-ARM101 Pro 主从臂</span><small><span lang="en">Tmall offer</span><span lang="zh-CN">天猫单件价</span></small></th>
+      <td class="specs"><span lang="en">Unassembled kit with printed parts, 12 STS3215 servos, two boards, power supplies and USB cables. Select 专业版（散件）. Black leader and white follower.</span><span lang="zh-CN">选「专业版（散件）」，含黑主臂、白从臂打印件、12 个 STS3215 舵机、两块控制板、电源及 USB 线。</span>
+        <div class="shops"><a href="https://detail.tmall.com/item.htm?id=877820346195&amp;skuId=5751977717118"><span lang="en">Tmall</span><span lang="zh-CN">天猫散件</span></a> <a href="https://www.seeedstudio.com/SO-ARM101-Pro-Unassembled-Bundle.html"><span lang="en">Seeed specs</span><span lang="zh-CN">官网规格</span></a></div>
+      </td>
+      <td class="unit">¥1,319</td>
+      <td class="qty"><span lang="en">6 kits</span><span lang="zh-CN">6 套</span></td>
+      <td class="cost">¥7,914</td>
+    </tr>
+    <tr>
+      <th scope="row"><span lang="en">Wrist RGB camera</span><span lang="zh-CN">腕部 RGB 相机</span><small><span lang="en">Tmall offer</span><span lang="zh-CN">天猫单件价</span></small></th>
+      <td class="specs"><span lang="en">Seeed 100079619 · OV9732 · 1280 × 720 · 100° diagonal · UVC · manual focus. Check whether the seller includes the camera, cable and mount.</span><span lang="zh-CN">Seeed 100079619，OV9732，1280 × 720，对角 100°，USB 免驱，手动对焦。先核对随箱相机、线材和腕座，避免重复购买。</span>
+        <div class="shops"><a href="https://detail.tmall.com/item.htm?id=877820346195&amp;skuId=6140217453105"><span lang="en">Tmall</span><span lang="zh-CN">天猫相机</span></a> <a href="https://www.seeedstudio.com/Camera-Module-OV9732-1MP-100-USB2-0-USB2-0-L38-W38-H16-05mm-p-6982.html"><span lang="en">Seeed specs</span><span lang="zh-CN">官网规格</span></a> <a href="https://github.com/TheRobotStudio/SO-ARM100/blob/main/Optional/SO101_Wrist_Cam_Hex-Nut_Mount_32x32_UVC_Module/README.md"><span lang="en">Wrist mount</span><span lang="zh-CN">腕座图纸</span></a></div>
+      </td>
+      <td class="unit">¥129</td>
+      <td class="qty"><span lang="en">6 cameras</span><span lang="zh-CN">6 台</span></td>
+      <td class="cost">¥774</td>
+    </tr>
+    <tr>
+      <th scope="row"><span lang="en">3 mm plywood</span><span lang="zh-CN">3 mm 胶合板</span><small><span lang="en">Estimate</span><span lang="zh-CN">预算估价</span></small></th>
+      <td class="specs"><span lang="en">1220 × 2440 mm, suitable for laser cutting. Allow 10 blanks of 600 × 460 mm per sheet. Six teams need 42 blanks. A 450 mm blank is too short.</span><span lang="zh-CN">每张 1220 × 2440 mm，确认可激光切割。按每张开出 10 片 600 × 460 mm 毛坯计算，6 组需 42 片。450 mm 短边放不下底板。</span>
+        <div class="shops"><a href="https://s.taobao.com/search?q=3mm%20%E6%BF%80%E5%85%89%E5%88%87%E5%89%B2%20%E6%A4%B4%E6%9C%A8%E8%83%B6%E5%90%88%E6%9D%BF%201220%202440%20%E5%AE%9A%E5%88%B6"><span lang="en">Search Taobao</span><span lang="zh-CN">淘宝搜索</span></a> <a href="assets/workshop/Workshop_Build.pdf"><span lang="en">Drawings</span><span lang="zh-CN">尺寸图</span></a></div>
+      </td>
+      <td class="unit">¥54</td>
+      <td class="qty"><span lang="en">5 sheets</span><span lang="zh-CN">5 张</span></td>
+      <td class="cost">¥270</td>
+    </tr>
+    <tr>
+      <th scope="row"><span lang="en">PLA filament</span><span lang="zh-CN">PLA 打印耗材</span><small><span lang="en">Estimate</span><span lang="zh-CN">预算估价</span></small></th>
+      <td class="specs"><span lang="en">1.75 mm, 1 kg per spool. Two teal spools for mounts, clamps, bucket and holder. One red spool for the 32 mm cube.</span><span lang="zh-CN">线径 1.75 mm，每卷 1 kg。青绿两卷用于角码、压块、腕座、小桶与杯座，红色一卷用于 32 mm 方块。</span>
+        <div class="shops"><a href="https://s.taobao.com/search?q=PLA%201.75mm%201kg%20%E9%9D%92%E7%BB%BF%20%E7%BA%A2%E8%89%B2%203D%E6%89%93%E5%8D%B0%E8%80%97%E6%9D%90"><span lang="en">Search Taobao</span><span lang="zh-CN">淘宝搜索</span></a> <a href="https://wiki.smzdm.com/p/7dqjpy8/"><span lang="en">Price reference</span><span lang="zh-CN">参考价</span></a> <a href="assets/workshop/SO101_Fixture.zip"><span lang="en">Print files</span><span lang="zh-CN">打印文件</span></a></div>
+      </td>
+      <td class="unit">¥36</td>
+      <td class="qty"><span lang="en">3 spools</span><span lang="zh-CN">3 卷</span></td>
+      <td class="cost">¥108</td>
+    </tr>
+    <tr>
+      <th scope="row"><span lang="en">Fasteners</span><span lang="zh-CN">螺丝、螺母和垫圈</span><small><span lang="en">Estimate</span><span lang="zh-CN">预算估价</span></small></th>
+      <td class="specs"><span lang="en">Per team, 16 × M4×16, 7 × M4×20 and 2 × M4×45. Use fully threaded socket heads, one nut and two washers per bolt. Includes an allowance for wrist hardware.</span><span lang="zh-CN">每组全牙内六角圆柱头 M4×16 共 16 支、M4×20 共 7 支、M4×45 共 2 支。每支配 1 螺母、1 大垫圈和 1 平垫圈。含腕座小五金预算。</span>
+        <div class="shops"><a href="https://s.taobao.com/search?q=M4%20%E9%BB%91%E8%89%B2%20%E5%85%A8%E7%89%99%20%E5%86%85%E5%85%AD%E8%A7%92%20%E5%9C%86%E6%9F%B1%E5%A4%B4%20%E8%9E%BA%E4%B8%9D%2016%2020%2045"><span lang="en">Search screws</span><span lang="zh-CN">螺丝搜索</span></a> <a href="https://s.taobao.com/search?q=M4%20%E5%85%AD%E8%A7%92%E8%9E%BA%E6%AF%8D%20%E5%B9%B3%E5%9E%AB%E5%9C%88%20%E5%A4%A7%E5%9E%AB%E7%89%87%20%E7%A2%B3%E9%92%A2"><span lang="en">Nuts &amp; washers</span><span lang="zh-CN">螺母垫圈</span></a> <a href="https://s.taobao.com/search?q=M2%20M3%20%E8%9E%BA%E4%B8%9D%20%E8%9E%BA%E6%AF%8D%20%E5%A5%97%E8%A3%85"><span lang="en">M2 / M3</span><span lang="zh-CN">腕座五金</span></a> <a href="https://www.ehsy.com/category-50933?f=%7B%22da_8204_s%22%3A%5B%22DIN912%22%5D%2C%22brandId%22%3A%5B%228310%22%5D%2C%22da_8203_s%22%3A%5B%2216%22%5D%7D"><span lang="en">Price reference</span><span lang="zh-CN">参考价</span></a></div>
+      </td>
+      <td class="unit">¥8</td>
+      <td class="qty"><span lang="en">6 sets</span><span lang="zh-CN">6 组</span></td>
+      <td class="cost">¥48</td>
+    </tr>
+    <tr>
+      <th scope="row"><span lang="en">Assembly supplies</span><span lang="zh-CN">装配辅料</span><small><span lang="en">Estimate</span><span lang="zh-CN">预算估价</span></small></th>
+      <td class="specs"><span lang="en">10 rubber feet (Ø20 × 9 mm), two 20 × 9 mm grip pads, wood glue and one matte A3 grid sheet per team.</span><span lang="zh-CN">每组 10 个 Ø20 × 9 mm 脚垫、2 片 20 × 9 mm 防滑垫、木工胶和 1 张 A3 哑面网格纸。</span>
+        <div class="shops"><a href="https://s.taobao.com/search?q=%E6%A9%A1%E8%83%B6%E8%84%9A%E5%9E%AB%2020x9mm%20%E9%98%B2%E6%BB%91%E5%9E%AB%20%E8%87%AA%E7%B2%98"><span lang="en">Search pads</span><span lang="zh-CN">脚垫搜索</span></a> <a href="https://s.taobao.com/search?q=%E6%9C%A8%E5%B7%A5%E7%99%BD%E4%B9%B3%E8%83%B6"><span lang="en">Glue</span><span lang="zh-CN">木工胶</span></a> <a href="https://s.taobao.com/search?q=A3%20%E5%93%91%E5%85%89%20%E6%89%93%E5%8D%B0%E7%BA%B8"><span lang="en">A3 paper</span><span lang="zh-CN">A3 纸</span></a></div>
+      </td>
+      <td class="unit">¥5</td>
+      <td class="qty"><span lang="en">6 sets</span><span lang="zh-CN">6 组</span></td>
+      <td class="cost">¥30</td>
+    </tr>
+  </tbody>
+</table>
+</section>
+<section>
+<h2><span lang="en">Source separately</span><span lang="zh-CN">单独采购与替换选项</span></h2>
+<p><span lang="en">ACT reads one fixed front view. The wrist camera is optional. The desktop stand and wrist mount serve different cameras.</span><span lang="zh-CN">当前 SDK 只将固定前视画面输入 ACT。腕部相机为选配，桌面支架和腕座分别安装在不同位置。</span></p>
+<table>
+  <thead><tr><th><span lang="en">Item</span><span lang="zh-CN">物料</span></th><th><span lang="en">Specifications &amp; links</span><span lang="zh-CN">基本参数与链接</span></th><th><span lang="en">Unit price</span><span lang="zh-CN">单价</span></th><th><span lang="en">Quantity</span><span lang="zh-CN">采购量</span></th><th><span lang="en">Class cost</span><span lang="zh-CN">全班金额</span></th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row"><span lang="en">Fixed front camera</span><span lang="zh-CN">第三视角固定相机</span><small><span lang="en">Reference</span><span lang="zh-CN">另购参考</span></small></th>
+      <td class="specs"><span lang="en">Required for ACT. Choose a Linux UVC camera that streams 640 × 480 at 30 fps. Seeed 100079619 is a price reference.</span><span lang="zh-CN">ACT 采集必需。选 Linux 免驱 UVC 相机，实测 640 × 480、30 帧/秒。以 Seeed 100079619 为比价参考。</span>
+        <div class="shops"><a href="https://s.taobao.com/search?q=USB%20RGB%20%E5%85%8D%E9%A9%B1%20UVC%20%E6%91%84%E5%83%8F%E5%A4%B4%20720p%20Linux%2030%E5%B8%A7"><span lang="en">Search Taobao</span><span lang="zh-CN">淘宝搜索</span></a> <a href="https://detail.tmall.com/item.htm?id=877820346195&amp;skuId=6140217453105"><span lang="en">Tmall reference</span><span lang="zh-CN">天猫参考</span></a> <a href="https://www.seeedstudio.com/Camera-Module-OV9732-1MP-100-USB2-0-USB2-0-L38-W38-H16-05mm-p-6982.html"><span lang="en">Specs</span><span lang="zh-CN">参数</span></a></div>
+      </td>
+      <td class="unit">¥129</td>
+      <td class="qty"><span lang="en">6 cameras</span><span lang="zh-CN">6 台</span></td>
+      <td class="cost">¥774</td>
+    </tr>
+    <tr>
+      <th scope="row"><span lang="en">Desktop camera stand</span><span lang="zh-CN">第三视角桌面支架</span><small><span lang="en">Reference</span><span lang="zh-CN">另购参考</span></small></th>
+      <td class="specs"><span lang="en">Stable desktop base or edge clamp. Seeed 100006505 has three heights and a 1/4″-20 ball head. Check the adapter for your camera.</span><span lang="zh-CN">固定底座或夹桌式。参考 Seeed 100006505，三档高度，1/4″-20 球头。检查转接件是否适配相机。</span>
+        <div class="shops"><a href="https://s.taobao.com/search?q=%E6%A1%8C%E9%9D%A2%20%E6%91%84%E5%83%8F%E5%A4%B4%20%E6%94%AF%E6%9E%B6%20%E6%A1%8C%E5%A4%B9%20%E4%BA%91%E5%8F%B0%201%2F4"><span lang="en">Search Taobao</span><span lang="zh-CN">淘宝搜索</span></a> <a href="https://detail.tmall.com/item.htm?id=1085795231205&amp;skuId=6306688787968"><span lang="en">Tmall reference</span><span lang="zh-CN">天猫参考</span></a> <a href="https://www.seeedstudio.com/Robot-Arm-Camera-Mount-for-LeRobot-SO-10-reBot-B601-p-7003.html"><span lang="en">Specs</span><span lang="zh-CN">参数</span></a></div>
+      </td>
+      <td class="unit">¥122</td>
+      <td class="qty"><span lang="en">6 stands</span><span lang="zh-CN">6 套</span></td>
+      <td class="cost">¥732</td>
+    </tr>
+    <tr>
+      <th scope="row"><span lang="en">Team USB drive</span><span lang="zh-CN">小组 U 盘</span><small><span lang="en">Reference</span><span lang="zh-CN">另购参考</span></small></th>
+      <td class="specs"><span lang="en">One writable drive per team, 32 GB or more, exFAT or ext4. Use the same drive for data and the returned model.</span><span lang="zh-CN">每组一只可写 U 盘，建议至少 32 GB，exFAT 或 ext4。数据与训练返回的模型均保存在同一只 U 盘。</span>
+        <div class="shops"><a href="https://s.taobao.com/search?q=U%E7%9B%98%2032GB%20USB3.0"><span lang="en">Search Taobao</span><span lang="zh-CN">淘宝搜索</span></a></div>
+      </td>
+      <td class="unit">¥40</td>
+      <td class="qty"><span lang="en">6 drives</span><span lang="zh-CN">6 只</span></td>
+      <td class="cost">¥240</td>
+    </tr>
+    <tr>
+      <th scope="row"><span lang="en">Alternative wrist kit</span><span lang="zh-CN">备选腕部相机套件</span><small><span lang="en">Alternative</span><span lang="zh-CN">替换参考</span></small></th>
+      <td class="specs"><span lang="en">Optional substitute for the Seeed wrist camera. Juxi 30 fps module with a 1.5 m cable and wrist mount. Verify Linux support and focus before ordering a batch.</span><span lang="zh-CN">替换 Seeed 腕部相机，二选一。钜犀科技 30 FPS 模组含 1.5 m 线和腕座。批量购买前实测 Linux 兼容性和近距离对焦。</span>
+        <div class="shops"><a href="https://item.taobao.com/item.htm?id=987942774005&amp;skuId=5975478616893"><span lang="en">Taobao</span><span lang="zh-CN">淘宝套件</span></a></div>
+      </td>
+      <td class="unit">¥59.80</td>
+      <td class="qty"><span lang="en">6 kits</span><span lang="zh-CN">6 套</span></td>
+      <td class="cost">¥358.80</td>
+    </tr>
+  </tbody>
+</table>
+</section>
+<section id="estimate">
+<div class="calc-top"><h2><span lang="en">Calculate your class total</span><span lang="zh-CN">按实际报价算总额</span></h2><button type="button" id="reset"><span lang="en">Reset</span><span lang="zh-CN">重置</span></button></div>
+<p><span lang="en">Choose one wrist option. Add your front camera, stand and USB prices per team. Leave items supplied by the school blank.</span><span lang="zh-CN">腕部方案三选一。填入每组前视相机、支架与 U 盘的实际单价，已有物料可留空。</span></p>
+<form id="quotes">
+  <label><span lang="en">Wrist kit</span><span lang="zh-CN">腕部方案</span><select id="wrist"><option value="129">Seeed · ¥129</option><option value="59.8">Juxi / 钜犀 · ¥59.80</option><option value="0">Included / 已含或不买 · ¥0</option></select></label>
+  <label><span lang="en">Front camera</span><span lang="zh-CN">前视相机</span><input id="front" inputmode="decimal" type="number" min="0" step="0.01" placeholder="¥"></label>
+  <label><span lang="en">Stand</span><span lang="zh-CN">桌面支架</span><input id="stand" inputmode="decimal" type="number" min="0" step="0.01" placeholder="¥"></label>
+  <label><span lang="en">USB drive</span><span lang="zh-CN">U 盘</span><input id="drive" inputmode="decimal" type="number" min="0" step="0.01" placeholder="¥"></label>
+</form>
+<div class="result"><button type="button" id="compare"><span lang="en">Use Seeed prices + USB</span><span lang="zh-CN">填入 Seeed 参考价与 U 盘</span></button><output form="quotes" for="wrist front stand drive" id="quote"></output></div>
+<small><span lang="en">Prices exclude freight, tax adjustments, machine time, outsourced fabrication, computers and GPU time. The CSV contains the original reference prices.</span><span lang="zh-CN">未含运费、税费调整、加工机时、外协、电脑和 GPU 费用。CSV 保留原始参考价。</span></small>
+</section>
+<section class="notes">
+<h2><span lang="en">Before fabrication</span><span lang="zh-CN">加工前核对</span></h2>
+<p><span lang="en">Per team, laminate three 588 × 454 mm panels and add four walls. Print eight corner brackets, two clamps, a bucket, its holder and a cube. The reference wrist mount uses four M2 screws, two M3×8 screws and two M3 nuts. Check its hole pattern on the physical camera.</span><span lang="zh-CN">每组用三片 588 × 454 mm 夹板粘成底板，加四面围板。打印 8 个角码、2 个压块、小桶、杯座和方块。参考腕座另需 M2 螺丝 4 支、M3×8 螺丝 2 支和 M3 螺母 2 个。先核对相机实物孔距。</span></p>
+<p><span lang="en">OrcaSlicer estimates about 253 g per station including the reference wrist mount. Allow 15% extra and round each colour up to a whole spool. Test one set before ordering all six.</span><span lang="zh-CN">OrcaSlicer 估算每组约用 253 g PLA，含参考腕座。分色预留 15% 损耗后按整卷采购。建议批量下单前试装一组。</span></p>
+<div class="links-row"><a href="index.html#station"><span lang="en">Explore the station</span><span lang="zh-CN">三维工位</span></a><a href="slides.html?intro">Intro · 12</a><a href="slides.html">Workshop 1 · 99</a></div>
+</section>
+</main>
+<footer><div class="shell"><strong>© 2026 Yang Taige</strong><a href="https://github.com/EDDY-YANG/so101-act-workshop">GitHub</a><a href="sources.html"><span lang="en">Credits</span><span lang="zh-CN">素材来源</span></a></div></footer>
+</body>
+</html>

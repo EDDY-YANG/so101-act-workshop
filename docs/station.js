@@ -17,7 +17,7 @@ function watchBlock(compact=false){
  <div class="brief"><div class="flag">Engineering Challenge 1</div>
  <h2>Does the cube stay in the bucket?</h2>
  <p>Watch the gripper open. The cube must stay inside after the arm lets go. This 7.2-second simulation follows a programmed path from the centre of the grid.</p>
- <div class="quick-path">${link('#station','Explore the 3D station →')}${link('#kit','See the team kit →')}</div></div></section>`;
+ <div class="quick-path">${link('#station','Explore the 3D station →')}${link('#kit','See the team kit →')}${link('prices.html','Parts & prices →')}</div></div></section>`;
 }
 function kitPage(){
  document.title='Workshop resources · SO-101 Lab';
@@ -29,7 +29,7 @@ function kitPage(){
  <div><h2>The two arms</h2><p>One SO-ARM101 Pro kit contains a black leader and a white follower. Identify the trigger and the gripper before you assemble them.</p><a href="#hardware/1">Identify the parts in photos →</a></div>
  <div><h2>The test station</h2><p>Three sheets form one base. Four more form the walls. Use eight corner brackets, two arm clamps and 25 M4 sets. Add one red cube, a teal bucket and its holder.</p><a href="#station">Explore the 3D station →</a></div>
  <div><h2>Camera and data</h2><p>Use a separate fixed front camera and stand for the 640 × 480 RGB stream at 30 Hz. The wrist camera is an optional view. Only the front view goes into ACT. Bring one team USB drive to the RTX 4090 computer.</p><a href="#hardware/5">Check the camera →</a></div>
- </div><div class="quick-path"><a href="assets/workshop/BOM.csv" download>Parts list (CSV) ↓</a><a href="assets/workshop/Workshop_Build.pdf">Fixture drawings (PDF)</a><a href="slides.html?intro#4">Intro · slide 4</a></div></div>`;
+ </div><div class="quick-path"><a href="prices.html">Prices &amp; buying links →</a><a href="assets/workshop/BOM.csv" download>Parts list (CSV) ↓</a><a href="assets/workshop/Workshop_Build.pdf">Fixture drawings (PDF)</a><a href="slides.html?intro#4">Intro · slide 4</a></div></div>`;
 }
 function stationPage(){
  document.title='Engineering Challenge 1 · SO-101 Lab';

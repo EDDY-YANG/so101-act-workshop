@@ -4,6 +4,8 @@
 
 **Workshop 1 · Fundamentals of Robot Learning**
 
+[**Parts, prices and buying links · 采购清单与价格**](https://eddy-yang.github.io/so101-act-workshop/prices.html) · [Price table on GitHub](docs/assets/workshop/Prices.csv) · [中文预算](https://eddy-yang.github.io/so101-act-workshop/prices.html?zh)
+
 [Five chapters](https://eddy-yang.github.io/so101-act-workshop/) · [Assembly photo guide](https://eddy-yang.github.io/so101-act-workshop/#hardware/4) · [USB and local files](https://eddy-yang.github.io/so101-act-workshop/#storage) · [Intro · 12 slides](https://eddy-yang.github.io/so101-act-workshop/slides.html?intro) · [Workshop 1 · 99 slides](https://eddy-yang.github.io/so101-act-workshop/slides.html)
 
 Yang Taige · First-year engineering · Ubuntu 22.04 x86-64
@@ -13,6 +15,22 @@ Yang Taige · First-year engineering · Ubuntu 22.04 x86-64
 Teach a real arm to pick up a cube. Your team chooses **50 demonstrations**, inspects the recordings in Rerun and takes the same USB drive to its assigned RTX 4090. Bring the saved policy to Workshop 2 for supervised evaluation.
 
 [**Download the Ubuntu SDK**](https://github.com/EDDY-YANG/so101-act-workshop/releases/latest/download/SO101_ACT_Workshop_Ubuntu22_x86_64.tar.gz) · [Release notes and checksum](https://github.com/EDDY-YANG/so101-act-workshop/releases/latest) · [Tutor setup](TUTOR.md) · [中文速查](QUICKSTART.zh.md)
+
+## Buying for the class
+
+Budget for **six teams of five** on 16 December 2026. Prices are in CNY. The two Tmall amounts are single-item offers. Confirm bulk pricing, the camera contents and shipping with the supplier.
+
+| Item and supplier | What to order | Unit price | Six teams |
+|---|---|---:|---:|
+| [Seeed SO-ARM101 Pro](https://detail.tmall.com/item.htm?id=877820346195&skuId=5751977717118) | 6 unassembled pairs with printed parts, black leader and white follower. Select 专业版（散件）. | ¥1,319 | ¥7,914 |
+| [Seeed wrist camera](https://detail.tmall.com/item.htm?id=877820346195&skuId=6140217453105) | 6 × 100079619, 720p USB RGB, 100° diagonal. Skip this purchase if bundled. | ¥129 | ¥774 |
+| [Plywood search](https://s.taobao.com/search?q=3mm%20%E6%BF%80%E5%85%89%E5%88%87%E5%89%B2%20%E6%A4%B4%E6%9C%A8%E8%83%B6%E5%90%88%E6%9D%BF%201220%202440%20%E5%AE%9A%E5%88%B6) | 5 sheets, 1220 × 2440 × 3 mm, cut into 600 × 460 mm blanks | ~¥54 | ¥270 |
+| [PLA search](https://s.taobao.com/search?q=PLA%201.75mm%201kg%20%E9%9D%92%E7%BB%BF%20%E7%BA%A2%E8%89%B2%203D%E6%89%93%E5%8D%B0%E8%80%97%E6%9D%90) | 3 × 1 kg, two teal and one red, including brackets and the task objects | ~¥36 | ¥108 |
+| [Screws](https://s.taobao.com/search?q=M4%20%E9%BB%91%E8%89%B2%20%E5%85%A8%E7%89%99%20%E5%86%85%E5%85%AD%E8%A7%92%20%E5%9C%86%E6%9F%B1%E5%A4%B4%20%E8%9E%BA%E4%B8%9D%2016%2020%2045) and [nuts and washers](https://s.taobao.com/search?q=M4%20%E5%85%AD%E8%A7%92%E8%9E%BA%E6%AF%8D%20%E5%B9%B3%E5%9E%AB%E5%9C%88%20%E5%A4%A7%E5%9E%AB%E7%89%87%20%E7%A2%B3%E9%92%A2) | 25 M4 sets per station plus wrist hardware | ~¥8/team | ¥48 |
+| [Pads](https://s.taobao.com/search?q=%E6%A9%A1%E8%83%B6%E8%84%9A%E5%9E%AB%2020x9mm%20%E9%98%B2%E6%BB%91%E5%9E%AB%20%E8%87%AA%E7%B2%98), [glue](https://s.taobao.com/search?q=%E6%9C%A8%E5%B7%A5%E7%99%BD%E4%B9%B3%E8%83%B6) and [grid paper](https://s.taobao.com/search?q=A3%20%E5%93%91%E5%85%89%20%E6%89%93%E5%8D%B0%E7%BA%B8) | One set per team | ~¥5/team | ¥30 |
+| **Arms, optional wrist camera and fixture** | **¥1,524 per team** | | **¥9,144** |
+
+**Source separately.** The SDK needs a fixed front camera, a stand and one team USB drive. Enter your own quotes in the [cost calculator](https://eddy-yang.github.io/so101-act-workshop/prices.html). For comparison, the [Seeed RGB camera](https://detail.tmall.com/item.htm?id=877820346195&skuId=6140217453105) and [desktop mount](https://detail.tmall.com/item.htm?id=1085795231205&skuId=6306688787968) cost ¥129 + ¥122 per team. The [32 GB or larger USB drive](https://s.taobao.com/search?q=U%E7%9B%98%2032GB%20USB3.0) allowance is ¥40 per team. Local cutting and printing are assumed. Shipping, machine charges, computers and GPU time are excluded.
 
 ## Engineering Challenge 1
 
