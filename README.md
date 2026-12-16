@@ -1,22 +1,41 @@
-<p align="center"><img src="docs/assets/pair.png" width="420" alt="White SO-101 follower and dark SO-101 leader"></p>
+<p align="center"><img src="docs/assets/pair.png" width="340" alt="The white follower on the left and the black leader on the right"></p>
 
 # SO-101 ACT Workshop
 
-**Workshop 1 · Fundamentals of Robot Learning**
+**The arm you hold never touches the cube.** You move the black **leader** on the right. The white **follower** on the left mirrors your movements, picking up a red cube and dropping it into a teal bucket.
 
-[**Parts, prices and buying links · 采购清单与价格**](https://eddy-yang.github.io/so101-act-workshop/prices.html) · [Price table on GitHub](docs/assets/workshop/Prices.csv) · [中文预算](https://eddy-yang.github.io/so101-act-workshop/prices.html?zh)
+Now imagine the cube starts **one square to the left**. That’s a shift of just 30 mm, almost the full width of the 32 mm cube. Aim for its old centre and you’re reaching for bare tabletop.
 
-[Five chapters](https://eddy-yang.github.io/so101-act-workshop/) · [Assembly photo guide](https://eddy-yang.github.io/so101-act-workshop/#hardware/4) · [USB and local files](https://eddy-yang.github.io/so101-act-workshop/#storage) · [Intro · 12 slides](https://eddy-yang.github.io/so101-act-workshop/slides.html?intro) · [Workshop 1 · 99 slides](https://eddy-yang.github.io/so101-act-workshop/slides.html)
+You’d adjust your reach without thinking. **Can the white arm learn to do the same when you let go of the black one?**
 
-Yang Taige · First-year engineering · Ubuntu 22.04 x86-64
+[**Watch the 7.2-second simulation**](https://eddy-yang.github.io/so101-act-workshop/#station) · [Intro · 12 slides](https://eddy-yang.github.io/so101-act-workshop/slides.html?intro) · [Workshop 1 · 99 slides](https://eddy-yang.github.io/so101-act-workshop/slides.html) · [Start the lab](#start-on-your-ubuntu-pc) · [Parts & prices](https://eddy-yang.github.io/so101-act-workshop/prices.html)
 
-**Using a USB drive?** Open [the lab guide](docs/index.html) or [the slide reader](docs/deck.html) from this revision. Previously released SDK archives retain their original pages. The offline reader uses still images. Visit the course site for animation and interactive 3D. The instructor prepares the GPU computer before class.
+*Introduction to Robotics and Automation: Robot Learning* · Workshop 1 · Yang Taige · First-year engineering
 
-Teach a real arm to pick up a cube. Your team chooses **50 demonstrations**, inspects the recordings in Rerun and takes the same USB drive to its assigned RTX 4090. Bring the saved policy to Workshop 2 for supervised evaluation.
+## Engineering Challenge 1
 
-[**Download the Ubuntu SDK**](https://github.com/EDDY-YANG/so101-act-workshop/releases/latest/download/SO101_ACT_Workshop_Ubuntu22_x86_64.tar.gz) · [Release notes and checksum](https://github.com/EDDY-YANG/so101-act-workshop/releases/latest) · [Tutor setup](TUTOR.md) · [中文速查](QUICKSTART.zh.md)
+Pause the [simulation on slide 10](https://eddy-yang.github.io/so101-act-workshop/slides.html?intro#10) just before the fingers close. The arm follows a programmed path to the centre of the grid. Now picture that same path with the cube one square over. The first part of the reach needs to change, but the bucket is still in exactly the same place.
 
-## Buying for the class
+In **Workshop 1**, you get **50 demonstrations** to teach the arm which parts of the motion to change. How many times would you show it a pick from the centre? How many examples would you save for the edges?
+
+Each demonstration pairs the front camera’s view and the arm’s joint positions with the commands you sent. On an RTX 4090, you’ll train **ACT** (Action Chunking with Transformers) on those examples. Given a fresh image and joint readings, the trained model predicts the next second of motion. We call this model a *policy*.
+
+Every team gets the same training budget. In **Workshop 2**, you’ll test your policy with one attempt from each of the [same 20 starting positions](https://eddy-yang.github.io/so101-act-workshop/slides.html#10). The cube must stay in the bucket after release. Each success is worth five percentage points.
+
+## Build the test station
+
+A fair test starts with the bench. Each team builds the same station, with the bucket and front camera fixed in place. That way, you can compare two recordings and see how the gripper’s approach changes with the cube’s position.
+
+<a href="https://eddy-yang.github.io/so101-act-workshop/#kit"><img src="docs/assets/kit.png" alt="Team inventory. Five panels, eight corner brackets, two clamps, M4 hardware, a black leader and a white follower."></a>
+
+[Team kit](https://eddy-yang.github.io/so101-act-workshop/#kit) · [Parts list](docs/assets/workshop/BOM.csv) · [3D scene](docs/assets/workshop/station.glb) · [Assembly guide](docs/assets/workshop/Workshop_Build.pdf) · [Fixture drawings and printable parts](docs/assets/workshop/SO101_Fixture.zip)
+
+Three plywood sheets form the base. Four more form the walls. Use 16 of the 25 M4 sets for the walls, seven for the deck and cup seat, and two for the arm clamps. The SDK records the **fixed front camera** at 640 × 480 and 30 Hz. The wrist camera is optional.
+
+**Preparing a class?** [Parts, prices and buying links](https://eddy-yang.github.io/so101-act-workshop/prices.html) · [Price table on GitHub](docs/assets/workshop/Prices.csv) · [中文预算](https://eddy-yang.github.io/so101-act-workshop/prices.html?zh)
+
+<details>
+<summary>View the budget for six teams of five · ¥1,524 per team before the front camera, stand and USB drive</summary>
 
 Budget for **six teams of five** on 16 December 2026. Prices are in CNY. The two Tmall amounts are single-item offers. Confirm bulk pricing, the camera contents and shipping with the supplier.
 
@@ -32,21 +51,17 @@ Budget for **six teams of five** on 16 December 2026. Prices are in CNY. The two
 
 **Source separately.** The SDK needs a fixed front camera, a stand and one team USB drive. Enter your own quotes in the [cost calculator](https://eddy-yang.github.io/so101-act-workshop/prices.html). For comparison, the [Seeed RGB camera](https://detail.tmall.com/item.htm?id=877820346195&skuId=6140217453105) and [desktop mount](https://detail.tmall.com/item.htm?id=1085795231205&skuId=6306688787968) cost ¥129 + ¥122 per team. The [32 GB or larger USB drive](https://s.taobao.com/search?q=U%E7%9B%98%2032GB%20USB3.0) allowance is ¥40 per team. Local cutting and printing are assumed. Shipping, machine charges, computers and GPU time are excluded.
 
-## Engineering Challenge 1
+</details>
 
-[Watch the centre pick and rotate the 3D station](https://eddy-yang.github.io/so101-act-workshop/#station) · [Intro slide 10](https://eddy-yang.github.io/so101-act-workshop/slides.html?intro#10) · [Workshop 1 slide 10](https://eddy-yang.github.io/so101-act-workshop/slides.html#10)
+> **Before the first trial**
+>
+> A tutor must commission each station, check the fit, reach and camera view, and make sure the physical stop is accessible. Keep the workspace under supervision. Installation does not move the robot. See the [tutor setup](TUTOR.md) and [verification record](VERIFICATION.md).
 
-The 7.2-second MuJoCo simulation follows a programmed path. Blender renders one pick from the centre of the grid. In Workshop 2, a trained policy gets one attempt at each of 20 common starting positions. Keep the bucket fixed. Count only cubes that stay inside after release. Each success earns five percentage points.
+## Take your demonstrations from the bench to the GPU
 
-<a href="https://eddy-yang.github.io/so101-act-workshop/#kit"><img src="docs/assets/kit.png" alt="Team inventory. Five panels, eight corner brackets, two clamps, M4 hardware, a black leader and a white follower."></a>
+One USB drive makes the round trip. Start at your Ubuntu PC to record, take the drive to the RTX 4090 to train, then bring the policy back to the same white arm. Your tutor prepares the GPU workstation before class.
 
-[Team kit](https://eddy-yang.github.io/so101-act-workshop/#kit) · [Parts list](docs/assets/workshop/BOM.csv) · [3D scene](docs/assets/workshop/station.glb) · [Assembly guide](docs/assets/workshop/Workshop_Build.pdf) · [Fixture drawings and printable parts](docs/assets/workshop/SO101_Fixture.zip)
-
-A team uses seven sheets to make five finished panels. The 25 M4 sets include 16 for the walls, seven for the deck and cup seat, and two for the arm clamps. The front camera and its stand are supplied separately. The SDK captures one fixed front RGB stream at 640 × 480 and 30 Hz. The wrist camera is an optional accessory. Check fit, reach and visibility at the real bench before use.
-
-> **First classroom build.** Software checks are listed in [verification](VERIFICATION.md). A tutor must commission each real station before use. No robot is moved during installation. The physical lab needs a configured leader, follower, camera, accessible stop and supervised workspace.
-
-## The three commands to remember
+[**Follow the five lab chapters**](https://eddy-yang.github.io/so101-act-workshop/) · [Assembly photo guide](https://eddy-yang.github.io/so101-act-workshop/#hardware/4) · [USB and local files](https://eddy-yang.github.io/so101-act-workshop/#storage) · [中文速查](QUICKSTART.zh.md)
 
 | Computer | Run from SO101_ACT_Workshop on the USB | Outcome |
 | --- | --- | --- |
@@ -58,9 +73,11 @@ Keep the USB inserted until the program ends. Eject it through the file manager 
 
 **One project folder is enough.** Leave the extracted SDK on USB. Both computers unpack the CPU runtime into their own user cache. The 4090 also caches CUDA, the visual backbone, the exported data and a job copy of `session.py`, `policy.py` and `class.json`. Its saved model remains available to recover a failed USB return. The student PC loads the returned result from the drive.
 
-## Start in one command
+## Start on your Ubuntu PC
 
-Download the **Ubuntu SDK** above. GitHub's green Code → Download ZIP contains source only. Save and **extract the SDK onto your team’s USB drive**. Keep all files together. A writable exFAT or ext4 USB volume with at least 32 GB is recommended. Open `SO101_ACT_Workshop`, right-click an empty area and choose **Open in Terminal**.
+[**Download the Ubuntu SDK**](https://github.com/EDDY-YANG/so101-act-workshop/releases/latest/download/SO101_ACT_Workshop_Ubuntu22_x86_64.tar.gz) · [Release notes and checksum](https://github.com/EDDY-YANG/so101-act-workshop/releases/latest)
+
+Use the SDK for Ubuntu 22.04 x86-64. GitHub's green Code → Download ZIP contains source only. Save and **extract the SDK onto your team’s USB drive**. Keep all files together. A writable exFAT or ext4 USB volume with at least 32 GB is recommended. Open `SO101_ACT_Workshop`, right-click an empty area and choose **Open in Terminal**.
 
 ```bash
 bash Start_Ubuntu.sh
@@ -68,11 +85,13 @@ bash Start_Ubuntu.sh
 
 The launcher verifies and unpacks Python into your local SSD cache on first use. The scripts, selected takes and model travel on USB. It checks imports, displays available storage and asks for your group number. Enter 1 to 6. You do not need pip, Conda, a local GPU or administrator rights. Type `USE USB` after checking the displayed drive. Keep the shell open in this folder. If you close it, reopen a terminal here.
 
+**Reading offline?** Open [the lab guide](docs/index.html) or [the slide reader](docs/deck.html) from your local copy. Older SDK releases keep their original pages. The online guide has the latest slides, animation and interactive 3D view.
+
 **Working alone with no hardware?** Run `bash Start_Ubuntu.sh --check-only` and `python3 -IB tests/check_entries.py`. Neither command opens a camera, contacts a training server or activates motors.
 
 ## 01 · What is a robot?
 
-Identify the camera and encoders, the controller board and the actuators. Sort the two sets of parts with your tutor. Follow the [official SO-101 build guide](https://huggingface.co/docs/lerobot/so101) and the assembly lesson on the student website.
+Start with the two arms in the opening picture. Find the handle on the leader and the gripper on the follower. As you sort the parts with your tutor, trace how a movement of your hand reaches the gripper. The encoders measure joint positions, the controller passes along commands and the motors move the arm. Follow the [official SO-101 build guide](https://huggingface.co/docs/lerobot/so101) and the assembly photos above.
 
 Run one line at a time. Match labels to cables before assigning roles. The tutor prepares `Station/station.json` and the arm calibrations. Use the same physical devices throughout the lab.
 
@@ -89,7 +108,9 @@ The first two commands list devices. The third reports the assigned ports and wh
 
 ## 02 · Controlling a robotic arm
 
-One student operates the leader. One watches the work area and the physical stop. Others observe the traces and take notes. Only one control program may run at a time. Keep hands outside the follower's workspace. Follow the station stop procedure if anything moves unexpectedly. Q and Ctrl+C are software exits only.
+With both arms identified and calibrated, try **teleoperation**. You move the leader and watch how the follower responds.
+
+One student operates the leader. A second student watches the work area and the physical stop. Others observe the traces and take notes. Only one control program may run at a time. Keep hands outside the follower's workspace. Follow the station stop procedure if anything moves unexpectedly. Q and Ctrl+C are software exits only.
 
 ```bash
 python3 02_Teleoperation/teleoperate.py
@@ -101,11 +122,13 @@ After your tutor checks the two starting poses, type `START`. Move the leader a 
 python3 02_Teleoperation/programmed_motion.py
 ```
 
-Review the printed points and the whole path with the tutor. This program can move the follower. It waits for `START` and **N** for each step. Use **Q** to exit. A waypoint list has no object detector. Explain why it can miss a moved cube.
+Review the printed points and the whole path with the tutor. This program can move the follower. It waits for `START` and **N** for each step. Use **Q** to exit.
+
+Think back to the cube one square to the left. The program replays a list of joint targets without looking at the camera. What information would it need to adjust the reach?
 
 ## 03 · The robot learning workflow
 
-Choose how your team will teach a single task. Which starts, speeds, routes and operators will you use? Write down one expected failure and the evidence you will look for.
+The front camera shows where the cube is. Your demonstrations show how you respond to what you see. Decide which starts, speeds, routes and operators to include in your 50 examples. Write down one failure you expect and what you would look for in the recording.
 
 | Stage | What changes hands |
 | --- | --- |
@@ -117,7 +140,7 @@ Choose how your team will teach a single task. Which starts, speeds, routes and 
 
 ## 04 · Collecting demonstration data
 
-Close the practice session. The recorder includes its own teleoperation loop.
+Try your plan on one pick first. Close the practice session before starting the recorder, which runs its own teleoperation loop.
 
 ```bash
 python3 03_Data_Collection/record.py
@@ -131,7 +154,7 @@ python3 03_Data_Collection/record.py
 | C | Continue after the leader and follower have been realigned |
 | Q | Exit. Finish the current take first or its unsaved frames will be lost |
 
-Check your first recording before collecting more. Take numbers start at 0. Observe the gripper target, actual opening and cube movement on the **elapsed** timeline.
+Open take 0 in Rerun before collecting more. On the **elapsed** timeline, stop just before the gripper closes. Can you see the cube between the fingers? Compare the target opening with the measured opening, then follow the cube as the arm lifts.
 
 ```bash
 python3 03_Data_Collection/visualize.py --episode 0
@@ -149,7 +172,9 @@ Confirm `EXPORT` when exactly 50 distinct examples are selected. This builds a L
 
 ## 05 · Training your first policy
 
-After EXPORT, look inside `Data/team03/workshop01/exports/` for the version containing `meta/`, `data/`, `videos/` and `manifest.json`. Replace team03 with your own group. Eject the drive. Take the entire drive to the assigned RTX 4090 workstation, open the same SDK folder and open a terminal there.
+Before you leave the bench, check the export on your USB drive. Open `Data/team03/workshop01/exports/` and find the version containing `meta/`, `data/`, `videos/` and `manifest.json`. Replace `team03` with your own group.
+
+Eject the drive safely and take it to the assigned RTX 4090 workstation. Open a terminal in the same SDK folder on the drive.
 
 ```bash
 bash Start_4090.sh
@@ -187,6 +212,8 @@ If the drive fills up or disappears, keep the SSD result. On that GPU account re
 
 ## Return to your original arm
 
+During recording, your hand on the leader supplied the next command. Now the policy will propose one. Check that prediction while the white arm stays still.
+
 Eject safely and return the drive to the original bench. Close any practice or recording process. In the same folder, run the command below. The instructor must commission the physical station before a trial.
 
 ```bash
@@ -200,6 +227,8 @@ bash Deploy.sh
 
 You can inspect a saved take without a robot using `python3 05_Deployment/predict.py --no-send --episode 0`. Live checks and recorded examples are distinct.
 
+**Did the arm adjust its reach?** After the scored trials, compare two different starting positions. Watch where the fingers begin to close. If you had one more demonstration, where would you put the cube, and why?
+
 ### Find your files
 
 - `Data/team03/workshop01/takes/` holds raw takes. `selected.json` lists the student choices.
@@ -207,6 +236,8 @@ You can inspect a saved take without a robot using `python3 05_Deployment/predic
 - `Station/` contains private station bindings and calibration. `State/` binds this USB and team. These folders stay out of Git.
 
 ### Learn more
+
+The opening demonstration uses a programmed trajectory simulated in MuJoCo and rendered in Blender. To see how a learned policy generates its own trajectory, start with the ACT paper and compare its inputs with one of your recordings.
 
 [Original ACT paper](https://arxiv.org/abs/2304.13705) · [ACT authors' code](https://github.com/tonyzhaozh/act) · [LeRobot ACT](https://huggingface.co/docs/lerobot/act) · [LeRobot dataset structure](https://huggingface.co/blog/lerobot-datasets-v3) · [Rerun timelines](https://docs.rerun.io/dev/concepts/logging-and-ingestion/timelines/)
 
